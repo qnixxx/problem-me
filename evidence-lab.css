@@ -87,7 +87,7 @@
 .ev-outcome a{color:#35ff91}
 .ev-resource-link{font:700 .84rem/1.6 "Courier New",monospace;color:#35ff91!important}
 
-/* Case study layout, established mascot art and reasoning panels */
+
 .ev-hero-art{position:relative;box-shadow:0 20px 58px rgba(0,0,0,.22)}
 .ev-hero-art img{padding:16px 18px 0;box-sizing:border-box}
 .ev-case{transition:border-color .16s ease,transform .16s ease}

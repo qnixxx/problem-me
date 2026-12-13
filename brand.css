@@ -1,9 +1,9 @@
-/* problem.me v1.0 — shared capybara-terminal design tokens and reading components. */
+
 :root{
   color-scheme:dark;
   --pm-ink:#010704;--pm-night:#020c07;--pm-deep:#04160d;--pm-panel:#061810;
   --pm-green:#35ff91;--pm-glow:#08e87a;--pm-border:#158d52;
-  --pm-cream:#faf5e2;--pm-reading:#d0e7d8;--pm-muted:#99c7ac;--pm-capybara:#d18a49;
+  --pm-cream:#faf5e2;--pm-reading:#d0e7d8;--pm-muted:#99c7ac;--pm-geometric:#d18a49;
   --pm-radius:15px;--pm-shadow:0 0 0 1px rgba(13,236,120,.08),0 12px 34px rgba(0,0,0,.27);
   --pm-font:"Courier New",Courier,monospace;--pm-font-reading:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
@@ -53,7 +53,7 @@ body.pm-site .pm-button--primary:hover{background:#a5ffca;color:var(--pm-ink)}
   /* Shared surfaces; avoid overflow:hidden because workspaces have focus rings
      and independently scrollable charts. No viewport-based height is added. */
   body.pm-app :is(.mission-card,.tech,.tech-card,.guide-card,.trust-box,.launch-box,
-    .case-file,.library,.capy-card,.toc,.privacy-card,.rule,.step,.guide-pager,.case-pager,
+    .case-file,.library,.signal-card,.toc,.privacy-card,.rule,.step,.guide-pager,.case-pager,
     .release-card) {
     border-radius:var(--pm-radius);border-color:var(--line);background:var(--pm-night);
   }
@@ -82,12 +82,8 @@ body.pm-site .pm-button--primary:hover{background:#a5ffca;color:var(--pm-ink)}
   :root body.pm-home .hero h1 span {line-height:1.12;letter-spacing:-.045em}
   body.pm-home .pm-home-actions {display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
   body.pm-home .pm-home-actions .pm-button {gap:16px;text-align:center}
-  body.pm-home .pm-mascot-terminal {margin:0;padding:0;min-height:0;border:0;border-radius:15px;background:var(--pm-ink);box-shadow:none;overflow:hidden}
   body.pm-home .hero-art-top {padding:16px 20px;color:var(--pm-muted);flex-wrap:wrap}
   body.pm-home .hero-art-top span:last-child {color:var(--pm-green)}
-  body.pm-home .pm-mascot-image {display:block;width:100%;height:auto}
-  body.pm-home .capy-info {position:static;margin:0;padding:20px;border:0;background:var(--pm-night);letter-spacing:normal;width:auto;text-align:left}
-  body.pm-home .capy-info strong {display:block;color:var(--pm-cream);font:600 1.125rem/1.5 var(--pm-font-reading);margin-bottom:6px}
   body.pm-home .mini-status {margin:0;border:0;border-top:1px solid var(--line);padding:14px 20px;gap:8px 14px;background:var(--pm-night);color:var(--pm-muted)}
   body.pm-home .mini-status strong {color:var(--pm-green);flex-basis:100%}
   body.pm-home .terminal-prompt {border:0;padding:6px 0;background:transparent;min-height:44px;margin-top:10px}
@@ -100,29 +96,27 @@ body.pm-site .pm-button--primary:hover{background:#a5ffca;color:var(--pm-ink)}
 }
 @media screen and (max-width:960px) {
   body.pm-home .hero-grid {grid-template-columns:minmax(0,1fr);gap:28px}
-  body.pm-home .pm-mascot-terminal {max-width:620px;width:100%;justify-self:center}
 }
 @media screen and (max-width:640px) {
   body.pm-app .wrap {width:min(calc(100% - 32px),var(--max));min-width:0}
   body.pm-app .hero-meta {border-radius:12px}
   body.pm-home .pm-home-actions {display:grid;grid-template-columns:1fr}
   body.pm-home .hero-art-top {padding:14px 16px;font-size:.875rem}
-  body.pm-home .capy-info,body.pm-home .mini-status {padding:16px}
+  body.pm-home .signal-info,body.pm-home .mini-status {padding:16px}
   body.pm-home .mission-card {min-height:170px}
   body.pm-app .lagoon-scene {border-radius:0}
 }
 
-/* Illustrated mascot family. Keep intrinsic square dimensions to reserve space
-   before lazy loading, and let labels participate in normal document flow. */
-body.pm-app :is(.capy,.capy-art).pm-illustrated {
+
+body.pm-app :is(.signal,.signal-art).pm-illustrated {
   position:relative;display:grid;justify-items:center;gap:8px;
   width:160px;max-width:100%;height:auto;min-height:0;
   margin-inline:auto;transform:none;flex-shrink:1;
 }
 body.pm-app .pm-illustrated::after {content:none}
 body.pm-app .pm-illustrated>img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
-body.pm-app .pm-mascot-label {position:static;display:block;width:100%;text-align:center;font-size:.875rem;line-height:1.5;color:var(--yellow)}
-body.pm-app .pa-mascot {flex-direction:column;gap:8px}
-body.pm-app .pa-mascot>.clipboard {order:2;flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:100%}
-body.pm-app .pa-mascot>.capy {order:1}
-@media(max-width:760px){body.pm-app .capy-card .pm-illustrated{width:108px}}
+body.pm-app .pm-figure-label {position:static;display:block;width:100%;text-align:center;font-size:.875rem;line-height:1.5;color:var(--yellow)}
+body.pm-app .pa-figure {flex-direction:column;gap:8px}
+body.pm-app .pa-figure>.clipboard {order:2;flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:100%}
+body.pm-app .pa-figure>.signal {order:1}
+@media(max-width:760px){body.pm-app .signal-card .pm-illustrated{width:108px}}

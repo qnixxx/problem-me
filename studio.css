@@ -1,6 +1,6 @@
 /*
  * problem.me / Studio Edition
- * Sitewide editorial polish without changing the product's terminal/capybara identity.
+ * Sitewide editorial polish without changing the product's terminal/geometric identity.
  * Loaded last in every page; no JS, remote assets, tracking or visitor controls.
  */
 :root{
@@ -170,9 +170,9 @@ body.pm-academy :is(.ac-hero,.ev-hero,.sat-hero,.feature-overview){
 body.pm-academy :is(.ac-hero-grid,.ev-hero-grid,.sat-hero-grid,.feature-overview-grid){
   gap:clamp(24px,4.2vw,68px);
 }
-/* Capybaras are the heroes, not tiny clip-art on generic cards. */
-body.pm-site .hero-art.pm-mascot-terminal,
-body.pm-academy :is(.ac-mascot,.ev-hero-art,.sat-hero figure,.feature-overview figure){
+
+body.pm-site .hero-art.pm-figure-terminal,
+body.pm-academy :is(.ac-figure,.ev-hero-art,.sat-hero figure,.feature-overview figure){
   position:relative;
   background:radial-gradient(ellipse at 50% 44%,#184530 0%,#081b13 61%,#030a07 96%);
   border:1px solid rgba(124,224,166,.34);
@@ -180,11 +180,8 @@ body.pm-academy :is(.ac-mascot,.ev-hero-art,.sat-hero figure,.feature-overview f
   box-shadow:0 28px 80px rgba(0,0,0,.38),inset 0 0 80px rgba(85,198,131,.045);
   overflow:hidden;
 }
-body.pm-site .hero-art.pm-mascot-terminal{
-  padding:20px 20px 16px;
-}
-body.pm-site .hero-art.pm-mascot-terminal::before,
-body.pm-academy :is(.ac-mascot,.ev-hero-art,.sat-hero figure,.feature-overview figure)::before{
+body.pm-site .hero-art.pm-figure-terminal::before,
+body.pm-academy :is(.ac-figure,.ev-hero-art,.sat-hero figure,.feature-overview figure)::before{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   border-radius:inherit;
   background:linear-gradient(150deg,rgba(255,255,255,.065),transparent 34%,rgba(0,0,0,.05));
@@ -196,34 +193,17 @@ body.pm-site .hero-art-top{
   font-size:.74rem;letter-spacing:.12em;
 }
 body.pm-site .hero-art-top span:last-child{color:var(--studio-mint)}
-body.pm-site .pm-mascot-image{
-  display:block;width:100%;height:auto;max-height:480px;
-  object-fit:contain;object-position:center;
-  margin:10px auto 0;
-  filter:drop-shadow(0 16px 28px rgba(0,0,0,.22));
-}
-body.pm-site .hero-art .capy-info{
-  border:1px solid var(--studio-line);
-  background:rgba(7,20,13,.80);
-  padding:17px 19px;margin-top:2px;
-  border-radius:12px;
-}
-body.pm-site .hero-art .capy-info strong{
-  font:700 clamp(1.05rem,1.75vw,1.4rem)/1.45 var(--studio-sans);
-  color:var(--studio-chalk);letter-spacing:-.025em;
-}
-body.pm-site .hero-art .capy-status{font-size:.78rem;letter-spacing:.04em;margin-top:11px}
 body.pm-site .hero-art .mini-status{
   border:0;border-top:1px solid var(--studio-line);border-radius:0;
   margin-top:13px;padding:14px 4px 2px;background:transparent;
   gap:9px 16px;font-size:.78rem;color:#afcfbb;
 }
 body.pm-site .hero-art .mini-status strong{color:var(--studio-mint)}
-body.pm-academy :is(.ac-mascot,.ev-hero-art,.sat-hero figure,.feature-overview figure) img{
+body.pm-academy :is(.ac-figure,.ev-hero-art,.sat-hero figure,.feature-overview figure) img{
   max-height:380px;object-fit:contain;object-position:center bottom;
   margin:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.21));
 }
-body.pm-academy :is(.ac-mascot,.ev-hero-art,.sat-hero figure,.feature-overview figure) figcaption{
+body.pm-academy :is(.ac-figure,.ev-hero-art,.sat-hero figure,.feature-overview figure) figcaption{
   padding:13px 19px;
   border-top:1px solid var(--studio-line);
   color:#9ecdb1;font:700 .70rem/1.6 var(--studio-mono);
@@ -508,7 +488,7 @@ body.pm-site.pm-readonly-guide .article section{
 body.pm-site.pm-readonly-guide .article h2{
   color:var(--studio-chalk);font-size:clamp(1.28rem,2.4vw,1.75rem);
 }
-body.pm-site.pm-readonly-guide .aside .capy-card{
+body.pm-site.pm-readonly-guide .aside .signal-card{
   border:1px solid var(--studio-line);
   border-radius:16px;background:#0b2015;overflow:hidden;
 }
@@ -553,7 +533,6 @@ body.pm-academy .sat-formula .sat-expression{
   .pm-global-header .pm-global-inner{min-height:0;padding:8px 0}
   .pm-global-header .pm-global-nav a{font-size:.78rem;padding:10px 10px}
   body.pm-site main>.hero h1{font-size:clamp(2.75rem,11vw,4.7rem)}
-  body.pm-site .hero-art.pm-mascot-terminal{max-width:600px}
   body.pm-site .pm-journey{grid-template-columns:1fr;gap:14px}
   body.pm-site .pm-journey-card{min-height:0;padding:22px}
   body.pm-site .pm-journey-card .pm-journey-desc{flex:auto}
@@ -592,7 +571,6 @@ body.pm-academy .sat-formula .sat-expression{
   body.pm-site .library-grid .tech-card .visual img{max-height:155px}
   body.pm-site .library-grid .tech-card .card-copy .meta{display:grid}
   .pm-global-header .pm-global-nav a{font-size:.72rem;padding:10px 6px}
-  body.pm-site .hero-art.pm-mascot-terminal{padding:13px}
 }
 @media(prefers-reduced-motion:reduce){
   body.pm-site .pm-journey-card,
@@ -603,7 +581,7 @@ body.pm-academy .sat-formula .sat-expression{
   }
 }
 
-/* One coherent cover system for Academy pages with a supporting capybara portrait. */
+
 body.pm-academy .ac-hero-split{
   display:grid;
   grid-template-columns:minmax(0,1.14fr) minmax(240px,.86fr);
@@ -643,7 +621,7 @@ body.pm-site .library-grid .tech-card .visual{
 }
 body.pm-site .library-grid .tech-card .visual img,
 body.pm-site .preview .tech .pm-featured-art,
-body.pm-site.pm-readonly-guide .pm-guide-3d-art img{
+body.pm-site.pm-readonly-guide .pm-guide-art img{
   mix-blend-mode:screen;
   background:transparent;
   filter:none;
@@ -662,7 +640,7 @@ body.pm-site .preview .tech .pm-featured-art{
   border:0;padding:0;margin:0 auto 18px;
 }
 body.pm-site .preview .tech{isolation:isolate}
-body.pm-site.pm-readonly-guide .pm-guide-3d-art{
+body.pm-site.pm-readonly-guide .pm-guide-art{
   isolation:isolate;
   background:radial-gradient(ellipse at center,#123b27,#091a12 75%);
 }
@@ -813,10 +791,7 @@ body.pm-home #top .hero {padding:28px 0;background:none}
 #top .launch a:first-child,#top .launch a:hover {background:#84ffdc;color:#04201e}
 #top .launch a:first-child:hover {background:white}
 .field {width:100%;height:auto;max-width:570px;justify-self:center}
-@media(prefers-reduced-motion:no-preference){
-  .field {animation:drift 18s ease-in-out infinite alternate}
-  @keyframes drift {to{transform:rotate(12deg)}}
-}
+
 @media(min-width:881px){
   #top .hero .hero-grid {grid-template-columns:1fr 1fr;align-items:center;gap:0}
 }
@@ -849,9 +824,29 @@ body main img[src*="signal-"] {
   background:transparent!important;
   filter:none!important;
 }
-body.pm-site main :is(.preview .tech,.library-grid .tech-card,.library-grid .tech-card .visual,.pm-guide-3d-art),
+body.pm-site main :is(.preview .tech,.library-grid .tech-card,.library-grid .tech-card .visual,.pm-guide-art),
 body.pm-academy main :is(.ac-art,.ac-card,.ev-card) {
   background:linear-gradient(135deg,#10242e,#070f19)!important;
   border-color:#a6eaff30;
 }
 body.pm-site main :is(.preview .tech,.library-grid .tech-card):hover {border-color:#84ffdc}
+
+/* Shared learning surfaces */
+body:is(.pm-site,.pm-academy) {
+ --green:#77ffdc; --cream:#f3faff; --yellow:#a7eaff; --muted:#aec5d0;
+ --panel:#0c1a23; --panel-2:#10242e; --surface-deep:#07121b; --line:#24404c;
+}
+body.pm-site main :is(.visual,.scene,.box,.workspace,.case-file,.signal-card,.pond,.hero-meta,.tech,.tech-card,.aside .toc,.privacy-card,.rule),
+body.pm-academy main :is(.ac-panel,.ac-figure,.ev-hero-art,.ac-card,.ac-step,.ev-card,.sat-hero figure,.feature-overview figure) {
+ background:linear-gradient(135deg,#10232e,#08131c)!important;
+ border-color:#a6eaff30;
+ box-shadow:none;
+}
+body.pm-site main :is(.case-caption,.status,.clue,.pm-figure-label) {
+ color:#8ee4ed; font:600 .75rem/1.5 system-ui,sans-serif;letter-spacing:.07em;
+}
+body.pm-site main .pm-illustrated>img[src*="signal-"] {aspect-ratio:3/2;height:auto;max-width:100%}
+body.pm-site main .launch {padding:0}
+body.pm-site main .tape-row {grid-template-columns:3rem 1fr}
+body.pm-site main .mini-scene {display:grid;align-content:center;justify-items:center;gap:12px}
+body.pm-site main .mini-scene .clue {position:static}

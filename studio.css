@@ -840,3 +840,18 @@ body.pm-site #start .pm-journey-card:hover {border-color:#84ffdc}
 
 #top #hero-title {text-transform:none;max-width:none}
 #top .hero-grid>* {min-width:0}
+
+/* Consistent illustration stages for the method library and lesson pages */
+body main img[src*="signal-"] {
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  background:transparent!important;
+  filter:none!important;
+}
+body.pm-site main :is(.preview .tech,.library-grid .tech-card,.library-grid .tech-card .visual,.pm-guide-3d-art),
+body.pm-academy main :is(.ac-art,.ac-card,.ev-card) {
+  background:linear-gradient(135deg,#10242e,#070f19)!important;
+  border-color:#a6eaff30;
+}
+body.pm-site main :is(.preview .tech,.library-grid .tech-card):hover {border-color:#84ffdc}

@@ -169,3 +169,26 @@ body.pm-site main .hero .meta,body.pm-site main .hero-meta {margin-top:24px}
   body .pm-global-header .pm-global-nav a {font-size:.76rem;padding-inline:2px}
   body.pm-site main .launch a {padding-inline:12px}
 }
+
+/* Navigation within learning content */
+body:is(.pm-site,.pm-academy) main a:not(.pm-button),
+body.pm-site main .pm-journey-card :is(.pm-journey-go,.pm-journey-step),
+body:is(.pm-site,.pm-academy) main :is(.badge,.open,.method-no,.tech-meta,.ev-chip,.ac-chip,.ev-progress,.sat-meta,.readonly-summary,.toc,.guide-pager,.case-pager) {
+  font-family:var(--ui)!important;
+}
+body.pm-site main .pm-journey-card .pm-journey-step {
+  color:var(--ice);font-weight:650;font-size:.75rem;letter-spacing:.1em;
+}
+body.pm-site main .pm-journey-card .pm-journey-go,
+body.pm-site main .tech-card .open,
+body.pm-academy main :is(.ac-card,.ac-step,.ev-case-body,.feature-path) a:not(.ac-link) {
+  font-size:.94rem;line-height:1.5;font-weight:600;letter-spacing:normal;color:var(--ds-accent);text-transform:none;
+}
+body.pm-site main .tech-meta .badge,body.pm-academy main :is(.ev-chip,.ac-chip) {
+  font-size:.72rem;line-height:1.4;padding:5px 10px;border:1px solid #335361;
+  color:var(--ice);background:#10222f;border-radius:999px;letter-spacing:.05em;
+}
+body.pm-academy main .ev-chip.emphasis {border-color:#478d81;color:var(--ds-accent)}
+body.pm-site main .pm-journey-card strong {color:var(--paper)}
+body.pm-site main .pm-journey-card .pm-journey-desc {color:var(--ds-copy)}
+body:is(.pm-site,.pm-academy) main :is(.ac-card,.ac-step,.ev-case-body,.feature-path,.pm-journey-card) a:not(.ac-link):hover {color:var(--paper)}

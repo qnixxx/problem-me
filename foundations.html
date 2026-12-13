@@ -4,7 +4,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#010704"><meta name="color-scheme" content="dark">
-<meta name="description" content="Learn how incidents, problems, workarounds and known errors relate; how to work through a problem management lifecycle and verify durable improvements.">
+<meta name="description" content="Incident management addresses disruption to a service. Problem management investigates actual or potential causes and considers how to reduce the likelihood or impact of recurrence.">
 <link rel="canonical" href="https://problem.me/foundations.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Problem Management Fundamentals | problem.me"><meta property="og:description" content="Learn how incidents, problems, workarounds and known errors relate; how to work through a problem management lifecycle and verify durable improvements.">
 <meta property="og:url" content="https://problem.me/foundations.html">
@@ -15,13 +15,14 @@
 <link rel="stylesheet" href="design.css?v=2035.6">
 <link rel="icon" href="favicon.ico?v=2035" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="favicon.svg?v=2035" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="study.css?v=1">
 </head><body class="pm-academy">
 <a class="ac-skip" href="#main-content">Skip to content</a>
 <header class="pm-global-header"><div class="pm-global-inner"><a class="pm-global-brand" href="index.html" aria-label="problem.me — Home">problem<em>.me</em></a><nav class="pm-global-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="academy.html" aria-current="location">Learn</a><a href="techniques.html">Techniques</a><a href="practice.html">Practice</a></nav></div></header>
 <nav class="pm-breadcrumbs" aria-label="Breadcrumb"><div class="pm-crumbs-inner"><a href="index.html">Home</a><span class="pm-crumb-sep" aria-hidden="true">/</span><a href="academy.html">Learn</a><span class="pm-crumb-sep" aria-hidden="true">/</span><span aria-current="location">Foundations</span></div></nav>
 <main id="main-content">
 <section class="ac-hero"><div class="ac-shell ac-hero-split"><div>
-<p class="ac-kicker">Academy / Chapter 01 / Foundations</p><h1>Understand the work.<span>Then investigate.</span></h1><p class="ac-lede">Problem management is not a longer incident ticket. Its job is to reduce the likelihood and impact of future disruption by understanding the causes and managing risk while resolution is still underway.</p>
+<p class="ac-kicker">Academy / Chapter 01 / Foundations</p><h1>Foundations<span>Incidents, causes and risk</span></h1><p class="ac-lede">Incident management addresses disruption to a service. Problem management investigates actual or potential causes and considers how to reduce the likelihood or impact of recurrence.</p>
 <div class="ac-actions"><a class="ac-link primary" href="#distinctions">Start Chapter 01 →</a></div></div>
 
 <figure class="ac-hero-portrait"><img src="signal-3.svg?v=4" width="360" height="240" alt="" decoding="async"><figcaption>FOUNDATIONS / UNDERSTAND BEFORE ACTING</figcaption></figure></div></section>
@@ -75,6 +76,7 @@
 <p>Review recurrence rate, time from detection to an actionable hypothesis, time to a safe workaround, confirmed reduction in impact and effectiveness of implemented controls. Avoid rewarding “number of problems closed” without checking whether they stayed closed.</p></section>
 <section class="ac-section" id="handoff"><p class="ac-kicker">PRACTICE POINT</p><h2>Connect incident and problem work without confusing them.</h2>
 <p>During a live incident, restore safe service first. A problem investigation may begin in parallel when the risk justifies it, but should not delay urgent recovery. Afterwards, carry forward the incident chronology, impact, observed behavior, changed conditions and unresolved questions—not a preselected culprit.</p>
+<section class="study-note" aria-labelledby="study-title"><p class="study-label">Study notes</p><h2 id="study-title">How should recurrence be measured?</h2><p>Suppose a service records 12 failures in 6,000 requests before a change and 9 in 3,000 afterwards. The count falls by 25%, yet the rate rises from 2 to 3 failures per 1,000 requests. The two measures answer different questions about workload and reliability.</p><p>Specify the event definition, denominator and observation window before reviewing the result. A comparison over several periods can reveal a prior trend, seasonal variation or a change in reporting that a single before-and-after comparison conceals.</p><div class="study-refs"><p class="study-label">Further reading on the method</p><ul><li><a href="https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil4-practices-problem-management-3688" rel="noopener noreferrer">PeopleCert. ITIL 4 Practitioner: Problem Management. Practice overview.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/27283160/" rel="noopener noreferrer">Lopez Bernal, J., Cummins, S., &amp; Gasparrini, A. (2017). Interrupted time series regression for the evaluation of public health interventions: a tutorial. International Journal of Epidemiology, 46, 348–355.</a></li></ul></div></section>
 <div class="ac-next"><div><strong>Next / Chapter 02: The Technique Pathfinder</strong><p>Use the evidence and question type to select an appropriate method.</p></div><a class="ac-link primary" href="choose-method.html">Choose the method →</a></div>
 <p class="ac-kicker">Reference</p><ol class="ac-sources"><li><a href="https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil4-practices-problem-management-3688" rel="noopener noreferrer">PeopleCert — ITIL 4 Practitioner: Problem Management</a>. This page is an independent interpretation, not an official syllabus.</li></ol></section></div>
 </main>

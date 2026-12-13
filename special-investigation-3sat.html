@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#010704">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
-<meta name="description" content="A guided 3-SAT logic challenge: explore Boolean rules, verify satisfying assignments, understand ETH and evaluate OpenAI's 2026 research claim.">
+<meta name="description" content="Use a three-variable formula to distinguish a satisfying assignment, an exhaustive proof and a claim about the computational complexity of a family of problems.">
 <link rel="canonical" href="https://problem.me/special-investigation-3sat.html">
 <meta property="og:type" content="article"><meta property="og:title" content="The 3-SAT Challenge — Special Investigation 001 | problem.me">
 <meta property="og:description" content="When impossible meets evidence: an approachable 3-SAT puzzle and a lesson in checking extraordinary research claims.">
@@ -31,14 +31,14 @@
 <main id="main-content">
 <section class="sat-hero"><div class="ac-shell sat-hero-grid"><div>
 <p class="ac-kicker">SPECIAL INVESTIGATION 001 / LOGIC AND EVIDENCE</p>
-<h1>The 3-SAT Challenge<span>When impossible meets evidence.</span></h1>
-<p class="ac-lede">Can you make every logical condition true at once? Investigate a tiny 3-SAT puzzle, then examine why a remarkable new scientific claim needs more than a persuasive headline.</p>
+<h1>Boolean satisfiability<span>Proof and verification</span></h1>
+<p class="ac-lede">Use a three-variable formula to distinguish a satisfying assignment, an exhaustive proof and a claim about the computational complexity of a family of problems.</p>
 <div class="sat-meta"><span>BEGINNER FRIENDLY</span><span>3 VARIABLES</span><span>4 CLAUSES</span><span>8 POSSIBLE ASSIGNMENTS</span></div>
 <div class="sat-route"><a class="sat-primary" href="#rules">Start the challenge →</a><a href="#research">Explore the research claim →</a></div>
 </div><figure><img src="signal-0.svg?v=4" width="360" height="240" alt="" fetchpriority="high" decoding="async"><figcaption>INVESTIGATOR.EXE / THE LOGIC MUST HOLD</figcaption></figure></div></section>
 <div class="ac-shell">
 <section class="sat-section" id="rules"><p class="ac-kicker">PART 01 / LEARN THE RULES</p><h2>Three switches. Four conditions.</h2>
-<p class="sat-synopsis">Imagine three switches named <strong>A</strong>, <strong>B</strong>, and <strong>C</strong>. Each is either <strong>TRUE</strong> (on) or <strong>FALSE</strong> (off). A condition is satisfied when at least one of its three statements is true. Your mission is to find a single switch setting that makes <em>all four conditions</em> true.</p>
+<p class="sat-synopsis">Imagine three switches named <strong>A</strong>, <strong>B</strong>, and <strong>C</strong>. Each is either <strong>TRUE</strong> (on) or <strong>FALSE</strong> (off). A condition is satisfied when at least one of its three statements is true. The objective is to find a single switch setting that makes <em>all four conditions</em> true.</p>
 <div class="sat-steps">
 <article class="sat-step"><span class="sat-num">01 / OR</span><strong>A OR B OR C</strong><p>This condition succeeds when at least one of A, B, or C is true.</p></article>
 <article class="sat-step"><span class="sat-num">02 / NOT</span><strong>NOT A</strong><p>The symbol ¬A means A must be false for that particular statement to be true.</p></article>
@@ -70,20 +70,20 @@
 <tr data-sat="no"><td>06</td><td>T</td><td>F</td><td>T</td><td><span class="sat-pass">TRUE</span></td><td><span class="sat-fail">FALSE</span></td><td><span class="sat-pass">TRUE</span></td><td><span class="sat-pass">TRUE</span></td><td><strong class="sat-fail">NO</strong></td></tr>
 <tr data-sat="no"><td>07</td><td>T</td><td>T</td><td>F</td><td><span class="sat-pass">TRUE</span></td><td><span class="sat-pass">TRUE</span></td><td><span class="sat-pass">TRUE</span></td><td><span class="sat-fail">FALSE</span></td><td><strong class="sat-fail">NO</strong></td></tr>
 <tr data-sat="yes"><td>08</td><td>T</td><td>T</td><td>T</td><td><span class="sat-pass">TRUE</span></td><td><span class="sat-pass">TRUE</span></td><td><span class="sat-pass">TRUE</span></td><td><span class="sat-pass">TRUE</span></td><td><strong class="sat-pass">SAT</strong></td></tr></tbody></table></div>
-<p><strong>Cross-check:</strong> four rows satisfy every clause: (F, F, T), (F, T, T), (T, F, F), and (T, T, T). Four rows fail at least one clause.</p>
+<p><strong>Cross-check:</strong> four rows satisfy every clause: (F, F, T), (F, T, T), (T, F, F), and (T, T, T). Four rows fail at least one clause.</p><p><strong>Scope of the result.</strong> Under uniform random assignment, the probability of satisfying this particular formula is 4/8 = 0.5. This fraction describes the eight assignments to one formula. It gives no estimate of the proportion of satisfiable formulas in a larger population, or the time needed to solve the hardest instances.</p>
 </div></details>
 <h3>Why not test every assignment in a large problem?</h3>
-<p>For <em>n</em> Boolean variables there are 2<sup>n</sup> possible assignments. A brute-force search may inspect many of them, but a smarter algorithm can sometimes exploit the structure of clauses and avoid examining every assignment individually.</p>
+<p>For <em>n</em> Boolean variables there are 2<sup>n</sup> possible assignments. A brute-force search may inspect many of them, but a more efficient algorithm can sometimes exploit the structure of clauses and avoid examining every assignment individually.</p>
 <div class="sat-proof-grid">
 <article><strong>20 variables</strong><p>1,048,576 possible settings. Many are manageable with modern algorithms and useful structure, but the number of possible settings grows rapidly.</p></article>
 <article><strong>50 variables</strong><p>1,125,899,906,842,624 possible settings. This is the size of the brute-force search space—not a claim that every solver examines every setting.</p></article>
 </div>
 <div class="sat-banner"><strong>THE CRUCIAL DISTINCTION</strong><p>“There are exponentially many possible assignments” does not prove that every algorithm requires exponential time. Proving computational lower bounds is much harder than counting brute-force possibilities.</p></div>
 </section>
-<section class="sat-section" id="research"><p class="ac-kicker">PART 03 / REAL-WORLD RESEARCH</p><h2>What exactly did OpenAI announce?</h2>
+<section class="sat-section" id="research"><p class="ac-kicker">PART 03 / REAL-WORLD RESEARCH</p><h2>Case study in evaluating a research claim</h2>
 <p>On <strong>26 October 2026</strong>, OpenAI published a research announcement stating that an internal AI system had produced a claimed refutation of the <strong>Exponential Time Hypothesis (ETH)</strong>, a long-standing conjecture about the worst-case complexity of problems including 3-SAT. OpenAI released a manuscript and Lean formalization, and described an independent group of complexity researchers convening to examine and explain the result.</p>
 <p>ETH informally says there is <em>no subexponential-time algorithm for 3-SAT</em>, as a function of the number of variables, in the standard worst-case setting. A correct subexponential-time algorithm would overturn that conjecture. The announced result concerns a theoretical asymptotic bound, not a practical benchmark for this page's little puzzle.</p>
-<div class="sat-banner"><strong>CLAIM STATUS / NOVEMBER 2026</strong><p>OpenAI publicly presents this as a breakthrough; its independent examination and broader scientific assessment matter. The public Lean artifact is meaningful evidence about a formal statement, but reviewers must also understand whether the formalization matches the intended mathematical claim and whether the argument and its consequences are correctly interpreted.</p></div>
+<div class="sat-banner"><strong>INTERPRETING THE OCTOBER 2026 ANNOUNCEMENT</strong><p>The announcement is a primary source for the authors’ claim. Assessing the result requires examining the mathematical argument and the scope of subsequent independent review. The public Lean artifact is meaningful evidence about a formal statement, but reviewers must also understand whether the formalization matches the intended mathematical claim and whether the argument and its consequences are correctly interpreted.</p></div>
 <div class="sat-proof-grid">
 <article><strong>What the announcement claims</strong><p>A new subexponential theoretical algorithm for counting solutions of fixed-width Boolean formulas, with consequences for ETH and 3-SAT if the result withstands scrutiny.</p></article>
 <article><strong>What it does not establish</strong><p>It does not prove P = NP, supply a universally practical solver, or mean that real-world cryptography or every hard optimization task is suddenly broken.</p></article>
@@ -99,7 +99,7 @@
 <article class="sat-step"><span class="sat-num">02 / TEST</span><strong>Use disconfirming cases</strong><p>One successful assignment settles satisfiability; one failing assignment does not establish impossibility.</p></article>
 <article class="sat-step"><span class="sat-num">03 / VERIFY</span><strong>Know what was checked</strong><p>A truth table proves the toy result; a machine-checked theorem and independent scrutiny serve different roles in research.</p></article>
 </div>
-<div class="sat-bridge"><h3>A powerful question to take away</h3><p>“What evidence would make my preferred explanation less likely?” That question can improve an incident investigation, a root-cause analysis, an engineering decision and the evaluation of an extraordinary scientific announcement.</p></div>
+<div class="sat-bridge"><h3>A question for critical appraisal</h3><p>“What evidence would make my preferred explanation less likely?” That question can improve an incident investigation, a root-cause analysis, an engineering decision and the evaluation of an extraordinary scientific announcement.</p></div>
 <div class="sat-route"><a class="sat-primary" href="practice.html">Back to Practice →</a><a href="evidence-lab.html">Explore another investigation →</a></div>
 </section>
 <section class="sat-section" id="sources"><p class="ac-kicker">SOURCE NOTES</p><h2>Read the original research context.</h2>

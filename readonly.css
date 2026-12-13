@@ -9,24 +9,24 @@ body.pm-home .lagoon-topbar>*{min-width:0;overflow-wrap:anywhere}
 
 /* Read-only case endings: dedicated styles, independent of links.
    Two separate touch targets; no inherited inline links or text collisions. */
-body.pm-readonly-case .readonly-close{margin:36px auto 28px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#031009;min-width:0}
-body.pm-readonly-case .readonly-summary{margin:0 0 20px;color:var(--copy,#b9e4ce);line-height:1.65;font-size:1rem;overflow-wrap:anywhere}
+body.pm-readonly-case .readonly-close{margin:36px auto 28px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#060f16;min-width:0}
+body.pm-readonly-case .readonly-summary{margin:0 0 20px;color:var(--copy,#bed0d9);line-height:1.65;font-size:1rem;overflow-wrap:anywhere}
 body.pm-readonly-case .readonly-summary strong{color:var(--yellow,#ffe95b);display:block;margin-bottom:7px;font-size:.9rem;letter-spacing:.02em}
 body.pm-readonly-case .readonly-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
 body.pm-readonly-case .readonly-action{min-width:0;min-height:52px;padding:12px 16px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;text-decoration:none;font:700 .875rem/1.5 "Courier New",Courier,monospace;letter-spacing:0;text-align:center;white-space:normal;overflow-wrap:anywhere}
-body.pm-readonly-case .readonly-action--primary{color:#020805;background:#63ffb5;border-color:#63ffb5}
-body.pm-readonly-case .readonly-action--secondary{color:#63ffb5;background:#06170d}
-body.pm-readonly-case .readonly-action--primary:hover{background:#b2ffdc;color:#020805}
+body.pm-readonly-case .readonly-action--primary{color:#060f16;background:#84ffdc;border-color:#84ffdc}
+body.pm-readonly-case .readonly-action--secondary{color:#84ffdc;background:#060f16}
+body.pm-readonly-case .readonly-action--primary:hover{background:#c7e4f2;color:#060f16}
 body.pm-readonly-case .readonly-action--secondary:hover{border-color:#ffe95b;color:#ffe95b}
 body.pm-readonly-case .readonly-action:focus-visible{outline:3px solid #ffe95b;outline-offset:3px}
 /* The excerpt has no three-column pager content. Use a two-item,
    gap-separated layout instead of leaving oversized empty grid cells. */
 body.pm-readonly-case .readonly-pager{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;border:0;background:transparent;max-width:var(--max);margin:0 auto 34px}
-body.pm-readonly-case .readonly-pager a{flex:1 1 200px;min-width:0;min-height:60px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#031009;color:var(--cream,#f2f0df);font:700 .875rem/1.45 "Courier New",Courier,monospace;letter-spacing:0;overflow-wrap:anywhere}
+body.pm-readonly-case .readonly-pager a{flex:1 1 200px;min-width:0;min-height:60px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#060f16;color:var(--cream,#f2f0df);font:700 .875rem/1.45 "Courier New",Courier,monospace;letter-spacing:0;overflow-wrap:anywhere}
 body.pm-readonly-case .readonly-pager a+a{border-left:1px solid var(--line)}
 body.pm-readonly-case .readonly-pager .pager-all{min-width:0;order:0;align-items:center}
 body.pm-readonly-case .readonly-pager .pager-prev,body.pm-readonly-case .readonly-pager .pager-next{align-items:center;order:1}
-body.pm-readonly-case .readonly-pager a:hover{border-color:#63ffb5;color:#63ffb5}
+body.pm-readonly-case .readonly-pager a:hover{border-color:#84ffdc;color:#84ffdc}
 @media(max-width:640px){
  body.pm-readonly-case .readonly-close{padding:18px;margin-top:24px}
  body.pm-readonly-case .readonly-actions{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -36,18 +36,18 @@ body.pm-readonly-case .readonly-pager a:hover{border-color:#63ffb5;color:#63ffb5
 }
 
 /* Accessible Skip link and standalone Field Guide actions */
-.readonly-skip-link{position:absolute;top:-100px;left:12px;z-index:160;padding:12px 16px;background:#ffe95b;color:#020805;font:700 1rem/1.5 "Courier New",Courier,monospace}
-.readonly-skip-link:focus{top:10px;outline:3px solid #63ffb5;outline-offset:3px}
+.readonly-skip-link{position:absolute;top:-100px;left:12px;z-index:160;padding:12px 16px;background:#ffe95b;color:#060f16;font:700 1rem/1.5 "Courier New",Courier,monospace}
+.readonly-skip-link:focus{top:10px;outline:3px solid #84ffdc;outline-offset:3px}
 body.pm-readonly-guide .readonly-guide-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 35px;min-width:0}
-body.pm-readonly-guide .readonly-guide-action{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;min-height:52px;padding:12px 15px;border-radius:8px;border:1px solid #63ffb5;text-align:center;text-decoration:none;font:700 .875rem/1.5 "Courier New",Courier,monospace;white-space:normal;overflow-wrap:anywhere}
-body.pm-readonly-guide .readonly-guide-action--primary{background:#63ffb5;color:#020805}
-body.pm-readonly-guide .readonly-guide-action--secondary{background:#031009;color:#63ffb5}
+body.pm-readonly-guide .readonly-guide-action{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;min-height:52px;padding:12px 15px;border-radius:8px;border:1px solid #84ffdc;text-align:center;text-decoration:none;font:700 .875rem/1.5 "Courier New",Courier,monospace;white-space:normal;overflow-wrap:anywhere}
+body.pm-readonly-guide .readonly-guide-action--primary{background:#84ffdc;color:#060f16}
+body.pm-readonly-guide .readonly-guide-action--secondary{background:#060f16;color:#84ffdc}
 body.pm-readonly-guide .readonly-guide-action:hover{border-color:#ffe95b}
 body.pm-readonly-guide .readonly-guide-action:focus-visible{outline:3px solid #ffe95b;outline-offset:3px}
 @media(max-width:640px){body.pm-readonly-guide .readonly-guide-actions{grid-template-columns:minmax(0,1fr)}body.pm-readonly-guide .readonly-guide-action{width:100%;min-height:52px}}
 
 
-body.pm-readonly-guide .signal-card .pm-guide-art{width:100%;height:auto;max-width:480px;aspect-ratio:3/2;margin:0 auto 16px;position:relative;overflow:hidden;border:1px solid rgba(99,255,181,.22);border-radius:8px;background:#010704}
+body.pm-readonly-guide .signal-card .pm-guide-art{width:100%;height:auto;max-width:480px;aspect-ratio:3/2;margin:0 auto 16px;position:relative;overflow:hidden;border:1px solid rgba(115,230,222,.22);border-radius:8px;background:#060f16}
 body.pm-readonly-guide .signal-card .pm-guide-art img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center}
 
 /* At phone widths the narrow sidebar uses a 108px thumbnail grid.

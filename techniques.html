@@ -14,16 +14,16 @@
   <title>Technique Library | problem.me</title>
   <style>
     :root{
-      --bg:#020805;
-      --panel:#031009;
-      --panel2:#020d08;
-      --green:#63ffb5;
-      --green2:#21d67a;
+      --bg:#060f16;
+      --panel:#060f16;
+      --panel2:#060f16;
+      --green:#84ffdc;
+      --green2:#72efd1;
       --yellow:#ffe95b;
       --cream:#f2f0df;
-      --muted:#86b79e;
-      --copy:#b9e4ce;
-      --line:#1f6f4d;
+      --muted:#9db6c3;
+      --copy:#bed0d9;
+      --line:#436676;
       --max:1160px;
     }
     *,*::before,*::after{box-sizing:border-box}
@@ -31,7 +31,7 @@
     body{
       margin:0;
       min-height:100vh;
-      background:radial-gradient(circle at 50% 10%,#062015 0,var(--bg) 46%);
+      background:radial-gradient(circle at 50% 10%,#0c1c26 0,var(--bg) 46%);
       color:var(--green);
       font-family:"Courier New",Courier,monospace;
       line-height:1.5;
@@ -73,8 +73,8 @@
 
     header{
       position:sticky;top:0;z-index:20;
-      border-bottom:1px solid rgba(99,255,181,.24);
-      background:rgba(2,8,5,.94);
+      border-bottom:1px solid rgba(115,230,222,.24);
+      background:rgba(13,34,46,.94);
       -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
     }
     header nav{
@@ -101,7 +101,7 @@
     .dot{
       width:8px;height:8px;display:inline-block;margin-right:6px;
       border-radius:50%;background:var(--green);
-      box-shadow:0 0 10px rgba(99,255,181,.8)
+      box-shadow:0 0 10px rgba(115,230,222,.8)
     }
 
     .hero{padding:50px 0 30px}
@@ -194,7 +194,7 @@
       flex-direction:column;
       align-items:center;
       justify-content:center;
-      border-right:1px dashed rgba(99,255,181,.18);
+      border-right:1px dashed rgba(115,230,222,.18);
       padding-right:18px;
       color:var(--green);
     }
@@ -249,7 +249,7 @@
 
     footer{
       padding:28px 0 40px;
-      border-top:1px solid rgba(99,255,181,.22);
+      border-top:1px solid rgba(115,230,222,.22);
       color:var(--muted);
       font-size:.875rem;
     }
@@ -259,7 +259,7 @@
 
     @media(hover:hover) and (pointer:fine){
       .brand:hover,.back:hover,.footer-row a:hover{color:var(--yellow)}
-      .tech-card:hover{border-color:var(--green);background:#04130c;transform:translateY(-2px)}
+      .tech-card:hover{border-color:var(--green);background:#060f16;transform:translateY(-2px)}
       .filter:hover{border-color:var(--green)}
     }
     @media(max-width:820px){
@@ -274,7 +274,7 @@
       .filters{display:grid;grid-template-columns:1fr 1fr}
       .filter{width:100%}
       .tech-card{grid-template-columns:1fr;gap:12px}
-      .visual{min-height:120px;border-right:0;border-bottom:1px dashed rgba(99,255,181,.18);padding:0 0 14px}
+      .visual{min-height:120px;border-right:0;border-bottom:1px dashed rgba(115,230,222,.18);padding:0 0 14px}
       .method-note{grid-template-columns:1fr}
       .footer-row{flex-direction:column;gap:8px}
     }
@@ -308,22 +308,23 @@
     .guide-card b{display:block;margin-top:10px;color:inherit;font-size:.875rem;font-weight:400}
     @media(max-width:640px){.guide-head{align-items:flex-start;flex-direction:column}.guide-grid{grid-template-columns:1fr}}
   </style>
-<link rel="stylesheet" href="site-nav.css?v=2035.4">
-<link rel="stylesheet" href="typography.css?v=2035.4"><link rel="stylesheet" href="brand.css?v=2035.4">
-<link rel="stylesheet" href="readonly.css?v=2035.4"><link rel="stylesheet" href="site-structure.css?v=2035.4">
-<link rel="stylesheet" href="studio.css?v=2035.4">
+<link rel="stylesheet" href="site-nav.css?v=2035.5">
+<link rel="stylesheet" href="typography.css?v=2035.5"><link rel="stylesheet" href="brand.css?v=2035.5">
+<link rel="stylesheet" href="readonly.css?v=2035.5"><link rel="stylesheet" href="site-structure.css?v=2035.5">
+<link rel="stylesheet" href="studio.css?v=2035.5">
+<link rel="stylesheet" href="design.css?v=2035.5">
 </head>
 <body class="pm-site pm-app">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
-<header class="pm-global-header"><div class="pm-global-inner"><a class="pm-global-brand" href="index.html" aria-label="problem.me — Home">problem<em>.me</em><span class="pm-brand-cursor" aria-hidden="true">_</span></a><nav class="pm-global-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="academy.html">Learn</a><a href="techniques.html" aria-current="page">Techniques</a><a href="practice.html">Practice</a></nav></div></header>
+<header class="pm-global-header"><div class="pm-global-inner"><a class="pm-global-brand" href="index.html" aria-label="problem.me — Home">problem<em>.me</em></a><nav class="pm-global-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="academy.html">Learn</a><a href="techniques.html" aria-current="page">Techniques</a><a href="practice.html">Practice</a></nav></div></header>
 <nav class="pm-breadcrumbs" aria-label="Breadcrumb"><div class="pm-crumbs-inner"><a href="index.html">Home</a><span class="pm-crumb-sep" aria-hidden="true">/</span><span aria-current="location">Techniques</span></div></nav>
 
 <main id="main-content">
   <section class="hero">
     <div class="wrap">
-      <div class="prompt">&gt; list /techniques --all</div>
-      <div class="case">PROBLEM.ME // TECHNIQUE LIBRARY</div>
+      
+      <div class="case">Technique library</div>
       <h1>Explore the method.<span>Follow the evidence.</span></h1>
       <p class="lede">Four practical problem-solving techniques, each with an illustrated case and a Field Guide. Browse the four methods below or use the Pathfinder to choose one.</p>
 </div>
@@ -332,11 +333,11 @@
   
 
   <section class="wrap" aria-labelledby="method-picker-title" style="padding:22px 0 15px">
-    <div style="background:#071d11;border:1px solid #31744e;border-radius:14px;padding:22px">
-      <div class="prompt">&gt; question /method-selection</div>
+    <div style="background:#0c1c26;border:1px solid #436676;border-radius:14px;padding:22px">
+      <div class="prompt">Method selection</div>
       <h2 id="method-picker-title" style="color:#faf5e2;margin:8px 0 10px">Not sure which technique fits?</h2>
       <p>Start with the question you need to answer. The Technique Pathfinder compares four methods and explains what each one can—and cannot—establish.</p>
-      <p><a href="choose-method.html" style="color:#35ff91;font-weight:700">Find the right method →</a></p>
+      <p><a href="choose-method.html" style="color:#84ffdc;font-weight:700">Find the right method →</a></p>
 </div>
   </section>
   <section class="wrap" aria-labelledby="library-title">
@@ -434,7 +435,7 @@
 
     <section class="guide-section" id="field-guides" aria-labelledby="guide-title">
       <div class="guide-head">
-        <div><div class="prompt">&gt; read /field-guides</div><h2 id="guide-title">FIELD GUIDES_</h2></div>
+        <div><div class="prompt">Reference library</div><h2 id="guide-title">Field guides</h2></div>
         <p>Short, practical notes on when each technique helps, where it fails, and what evidence should do next.</p>
 </div>
       <div class="guide-grid">
@@ -448,14 +449,14 @@
     <div class="method-note">
       <div class="method-no">04</div>
       <div>
-        <h2>FOLLOW THE EVIDENCE_</h2>
+        <h2>Follow the evidence</h2>
         <p>The library helps you choose a thinking tool. The technique still needs facts, observations and verification. problem.me should make thinking clearer — not manufacture certainty.</p>
 </div>
 </div>
   </section>
 </main>
 
-<footer class="pm-global-footer"><div class="pm-footer-inner"><div><a href="index.html" class="pm-footer-title" style="text-decoration:none"><span class="pm-footer-word">problem</span><span class="pm-footer-dot">.me</span><span class="pm-footer-cursor" aria-hidden="true">_</span></a><p>Same problems. Clearer thinking.</p></div><nav aria-label="Site information"><a href="features.html">What’s Inside</a><a href="privacy.html">Privacy</a></nav></div></footer>
+<footer class="pm-global-footer"><div class="pm-footer-inner"><div><a href="index.html" class="pm-footer-title" style="text-decoration:none"><span class="pm-footer-word">problem</span><span class="pm-footer-dot">.me</span></a><p>Same problems. Clearer thinking.</p></div><nav aria-label="Site information"><a href="features.html">What’s Inside</a><a href="privacy.html">Privacy</a></nav></div></footer>
 
 
 </body>

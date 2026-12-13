@@ -22,12 +22,12 @@ header .online,header .statusline{font-family:var(--pm-font);font-size:var(--pm-
 /* Full sentences get a reading face. Terminal prompts/status labels stay mono. */
 main p:where(:not(.prompt,.case,.kicker,.muted,.workspace-note)){
   font-family:var(--pm-font-reading);font-size:var(--pm-type-prose);font-weight:400;
-  line-height:1.75;letter-spacing:0;color:#c9dfd2;overflow-wrap:anywhere;
+  line-height:1.75;letter-spacing:0;color:#bed0d9;overflow-wrap:anywhere;
 }
 /* Keep the lead prominent regardless of its surrounding page layout. */
 main .hero .lede{font-size:var(--pm-type-lead);line-height:1.7}
 .article :is(ul,ol),.release-card :is(ul,ol),.article .step span,.article .mini-row span,.article .truth-row span{
-  font-family:var(--pm-font-reading);font-size:var(--pm-type-prose);line-height:1.75;letter-spacing:0;color:#c9dfd2;
+  font-family:var(--pm-font-reading);font-size:var(--pm-type-prose);line-height:1.75;letter-spacing:0;color:#bed0d9;
 }
 .article p,.article :is(ul,ol){max-width:68ch}
 .article p{margin-bottom:1.1em}
@@ -53,7 +53,7 @@ body::before,body::after{display:none}
 :root body .hero h1 span{line-height:1.15}
 /* Field-guide subtitles are sentences, not tightly tracked display titles. */
 :root body:has(.article) .hero h1 span{line-height:1.5;letter-spacing:normal}
-:root body .case-pager .pager-disabled{opacity:1;color:#86b79e;border-color:#365846;cursor:not-allowed}
+:root body .case-pager .pager-disabled{opacity:1;color:#9db6c3;border-color:#284654;cursor:not-allowed}
 .section-bar,.stage-heading{flex-wrap:wrap}
 /* Long labels and translated/browser-enlarged text can reflow without clipping. */
 :root body :is(.hero-meta,.meta) :is(strong,small,span){overflow-wrap:anywhere}

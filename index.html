@@ -25,17 +25,17 @@
 
   <style>
     :root {
-      --bg: #020805;
-      --panel: #04110b;
-      --panel-2: #031009;
-      --panel-3: #020b06;
-      --green: #63ffb5;
-      --green-2: #21d67a;
+      --bg: #060f16;
+      --panel: #060f16;
+      --panel-2: #060f16;
+      --panel-3: #060f16;
+      --green: #84ffdc;
+      --green-2: #72efd1;
       --cream: #f2f0df;
-      --muted: #86b79e;
-      --copy: #b9e4ce;
+      --muted: #9db6c3;
+      --copy: #bed0d9;
       --yellow: #ffe95b;
-      --line: #1f8f5d;
+      --line: #5ad5c1;
       --max: 1160px;
       --header-h: 70px;
     }
@@ -121,8 +121,8 @@
     }
 
     @keyframes glow {
-      0%, 100% { text-shadow: 0 0 3px rgba(99,255,181,.15); }
-      50% { text-shadow: 0 0 10px rgba(99,255,181,.33); }
+      0%, 100% { text-shadow: 0 0 3px rgba(115,230,222,.15); }
+      50% { text-shadow: 0 0 10px rgba(115,230,222,.33); }
     }
 
     @keyframes pulse {
@@ -145,8 +145,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      border-bottom: 1px solid rgba(99,255,181,.24);
-      background: rgba(2,8,5,.92);
+      border-bottom: 1px solid rgba(115,230,222,.24);
+      background: rgba(13,34,46,.92);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
@@ -200,7 +200,7 @@
       margin-right: 6px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 10px rgba(99,255,181,.8);
+      box-shadow: 0 0 10px rgba(115,230,222,.8);
       animation: pulse 1.5s infinite;
     }
 
@@ -310,8 +310,8 @@
       margin-top: 18px;
       padding: 12px 14px;
       border: 1px solid var(--line);
-      background: rgba(2,8,5,.86);
-      color: #bce6d0;
+      background: rgba(13,34,46,.86);
+      color: #bed0d9;
       font-size: .875rem;
     }
 
@@ -394,7 +394,7 @@
     /* Technique preview */
     .preview {
       padding: 58px 0;
-      border-top: 1px solid rgba(99,255,181,.2);
+      border-top: 1px solid rgba(115,230,222,.2);
     }
 
     .tech-grid {
@@ -446,7 +446,7 @@
 
     .tech p {
       margin: 0;
-      color: #aad8c0;
+      color: #bed0d9;
       font-size: .875rem;
       line-height: 1.5;
       overflow-wrap: anywhere;
@@ -490,7 +490,7 @@
     .tech-actions .tech-primary {
       border-color: var(--green-2);
       color: var(--cream);
-      background: rgba(33,214,122,.025);
+      background: rgba(115,230,222,.025);
     }
 
     .tech-actions .tech-guide {
@@ -563,13 +563,13 @@
     @media (hover: hover) and (pointer: fine) {
       .mission-card:hover {
         border-color: var(--green);
-        background: #06170f;
+        background: #060f16;
         transform: translateY(-2px);
       }
 
       .tech:hover {
         border-color: var(--green);
-        background: #04140d;
+        background: #060f16;
         transform: translateY(-2px);
       }
 
@@ -721,17 +721,18 @@
     }
   </style>
 
-  <link rel="stylesheet" href="site-nav.css?v=2035.4">
+  <link rel="stylesheet" href="site-nav.css?v=2035.5">
 
-<link rel="stylesheet" href="typography.css?v=2035.4"><link rel="stylesheet" href="brand.css?v=2035.4"><link rel="stylesheet" href="readonly.css?v=2035.4">
-<link rel="stylesheet" href="site-structure.css?v=2035.4">
-<link rel="stylesheet" href="studio.css?v=2035.4">
+<link rel="stylesheet" href="typography.css?v=2035.5"><link rel="stylesheet" href="brand.css?v=2035.5"><link rel="stylesheet" href="readonly.css?v=2035.5">
+<link rel="stylesheet" href="site-structure.css?v=2035.5">
+<link rel="stylesheet" href="studio.css?v=2035.5">
+<link rel="stylesheet" href="design.css?v=2035.5">
 </head>
 
 <body class="pm-site pm-app pm-home">
   <div id="site">
     <a class="readonly-skip-link" href="#top">Skip to main content</a>
-    <header class="pm-global-header"><div class="pm-global-inner"><a class="pm-global-brand" href="index.html" aria-label="problem.me — Home">problem<em>.me</em><span class="pm-brand-cursor" aria-hidden="true">_</span></a><nav class="pm-global-nav" aria-label="Primary navigation"><a href="index.html" aria-current="page">Home</a><a href="academy.html">Learn</a><a href="techniques.html">Techniques</a><a href="practice.html">Practice</a></nav></div></header>
+    <header class="pm-global-header"><div class="pm-global-inner"><a class="pm-global-brand" href="index.html" aria-label="problem.me — Home">problem<em>.me</em></a><nav class="pm-global-nav" aria-label="Primary navigation"><a href="index.html" aria-current="page">Home</a><a href="academy.html">Learn</a><a href="techniques.html">Techniques</a><a href="practice.html">Practice</a></nav></div></header>
 
     <main id="top" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
@@ -759,8 +760,8 @@
         <div class="wrap">
           <div class="section-head">
             <div>
-              <div class="prompt">&gt; list /techniques --featured</div>
-              <h2 id="techniques-title">Featured Case Files_</h2>
+              
+              <h2 id="techniques-title">Featured case files</h2>
 </div>
             <p>Explore four case examples and the corresponding Field Guides. Not sure which method fits? The Technique Pathfinder helps you decide.</p>
 </div>
@@ -773,8 +774,8 @@
               <div class="tech-meta">
                 <span class="badge">ROOT CAUSE / EASY</span>
                 <div class="tech-actions">
-                  <a class="tech-primary" href="5-whys.html">EXPLORE CASE #001 <span aria-hidden="true">→</span></a>
-                  <a class="tech-guide" href="articles/5-whys.html">READ FIELD GUIDE <span aria-hidden="true">→</span></a>
+                  <a class="tech-primary" href="5-whys.html">Explore case #001 <span aria-hidden="true">→</span></a>
+                  <a class="tech-guide" href="articles/5-whys.html">Read field guide <span aria-hidden="true">→</span></a>
 </div>
 </div>
             </article>
@@ -786,8 +787,8 @@
               <div class="tech-meta">
                 <span class="badge">CAUSES / EASY</span>
                 <div class="tech-actions">
-                  <a class="tech-primary" href="fishbone.html">EXPLORE CASE #002 <span aria-hidden="true">→</span></a>
-                  <a class="tech-guide" href="articles/fishbone.html">READ FIELD GUIDE <span aria-hidden="true">→</span></a>
+                  <a class="tech-primary" href="fishbone.html">Explore case #002 <span aria-hidden="true">→</span></a>
+                  <a class="tech-guide" href="articles/fishbone.html">Read field guide <span aria-hidden="true">→</span></a>
 </div>
 </div>
             </article>
@@ -799,8 +800,8 @@
               <div class="tech-meta">
                 <span class="badge">PRIORITIZE / EASY</span>
                 <div class="tech-actions">
-                  <a class="tech-primary" href="pareto.html">EXPLORE CASE #003 <span aria-hidden="true">→</span></a>
-                  <a class="tech-guide" href="articles/pareto.html">READ FIELD GUIDE <span aria-hidden="true">→</span></a>
+                  <a class="tech-primary" href="pareto.html">Explore case #003 <span aria-hidden="true">→</span></a>
+                  <a class="tech-guide" href="articles/pareto.html">Read field guide <span aria-hidden="true">→</span></a>
 </div>
 </div>
             </article>
@@ -812,20 +813,20 @@
               <div class="tech-meta">
                 <span class="badge">DECISION / MEDIUM</span>
                 <div class="tech-actions">
-                  <a class="tech-primary" href="kepner-tregoe.html">EXPLORE CASE #004 <span aria-hidden="true">→</span></a>
-                  <a class="tech-guide" href="articles/kepner-tregoe.html">READ FIELD GUIDE <span aria-hidden="true">→</span></a>
+                  <a class="tech-primary" href="kepner-tregoe.html">Explore case #004 <span aria-hidden="true">→</span></a>
+                  <a class="tech-guide" href="articles/kepner-tregoe.html">Read field guide <span aria-hidden="true">→</span></a>
 </div>
 </div>
             </article>
 </div>
 
-          <div class="library-cta"><a href="choose-method.html">[ NOT SURE? CHOOSE A METHOD → ]</a></div>
+          <div class="library-cta"><a href="choose-method.html">Choose a method →</a></div>
 </div>
       </section>
 
     </main>
 
-    <footer class="pm-global-footer"><div class="pm-footer-inner"><div><a href="index.html" class="pm-footer-title" style="text-decoration:none"><span class="pm-footer-word">problem</span><span class="pm-footer-dot">.me</span><span class="pm-footer-cursor" aria-hidden="true">_</span></a><p>Same problems. Clearer thinking.</p></div><nav aria-label="Site information"><a href="features.html">What’s Inside</a><a href="privacy.html">Privacy</a></nav></div></footer>
+    <footer class="pm-global-footer"><div class="pm-footer-inner"><div><a href="index.html" class="pm-footer-title" style="text-decoration:none"><span class="pm-footer-word">problem</span><span class="pm-footer-dot">.me</span></a><p>Same problems. Clearer thinking.</p></div><nav aria-label="Site information"><a href="features.html">What’s Inside</a><a href="privacy.html">Privacy</a></nav></div></footer>
 </div>
 
   

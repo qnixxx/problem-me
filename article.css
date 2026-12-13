@@ -3,11 +3,11 @@
  * One in-flow sticky header at every width; no fixed-bar body offsets.
  * Only header navigation receives header layout rules.
  */
-:root{color-scheme:dark;--bg:#020805;--panel:#031009;--surface:#020d08;--green:#63ffb5;--green2:#21d67a;--yellow:#ffe95b;--cream:#f2f0df;--muted:#86b79e;--text:#b9e4ce;--line:#1f6f4d;--bad:#ff9f7d;--max:920px;--header-height:4rem;--anchor-offset:calc(var(--header-height) + env(safe-area-inset-top,0px) + 16px)}
+:root{color-scheme:dark;--bg:#060f16;--panel:#060f16;--surface:#060f16;--green:#84ffdc;--green2:#72efd1;--yellow:#ffe95b;--cream:#f2f0df;--muted:#9db6c3;--text:#bed0d9;--line:#436676;--bad:#ff9f7d;--max:920px;--header-height:4rem;--anchor-offset:calc(var(--header-height) + env(safe-area-inset-top,0px) + 16px)}
 
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:var(--anchor-offset)}
-body{margin:0;background:radial-gradient(circle at 50% 8%,#062015 0,var(--bg) 48%);color:var(--green);font:16px/1.65 "Courier New",Courier,monospace}
+body{margin:0;background:radial-gradient(circle at 50% 8%,#0c1c26 0,var(--bg) 48%);color:var(--green);font:16px/1.65 "Courier New",Courier,monospace}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.018) 0,rgba(255,255,255,.018) 1px,transparent 1px,transparent 4px);opacity:.45}
 .wrap{width:min(calc(100% - 32px),var(--max));margin:auto;min-width:0}
 a{color:inherit;text-underline-offset:.2em}

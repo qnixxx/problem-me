@@ -30,6 +30,14 @@ function checkSheet(html, page, name){
 for(const p of pages){
  const html=fs.readFileSync(path.join(root,p),'utf8');
  const head=html.split('</head>')[0];
+ const preview='https://problem.me/problem-me-orbit.jpg';
+ for(const key of ['og:image','twitter:image']){
+   assert.equal(head.split('"'+key+'"').length,2,p+' one '+key);
+   assert(head.includes('"'+key+'" content="'+preview+'"'),p+' shared social artwork '+key);
+   assert(head.includes('"'+key+':alt" content="problem.me'),p+' social image description');
+ }
+ assert(head.includes('name="twitter:card" content="summary_large_image"'),p+' large preview');
+ assert(fs.existsSync(path.join(root,'problem-me-orbit.jpg')),'social artwork is packaged');
  assert(!pattern.test(head),p+' should be indexable');
  assert(!/\bv(?:0|2)\.\d+(?:\.\d+)?\b/i.test(html),p+' must not mention a superseded version');
  assert(head.includes('https://problem.me/'+(p==='index.html'?'':p)),p+' canonical or social URL');

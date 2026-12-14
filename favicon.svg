@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="15" fill="#07151e"/>
-  <path d="M17 24C17 6 48 5 48 23C48 34 32 32 32 40" fill="none" stroke="#90dcff" stroke-width="9" stroke-linecap="round"/>
-  <circle cx="32" cy="53" r="5.5" fill="#84ffdc"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-20 -20 40 40"><rect x="-20" y="-20" width="40" height="40" rx="9" fill="#07151e"/>
+<defs><linearGradient id="g" x2="1" y2=".6"><stop stop-color="#b4baff"/><stop offset=".48" stop-color="#99eaff"/><stop offset="1" stop-color="#70ffd1"/></linearGradient></defs><g stroke="url(#g)" stroke-width="2.3" fill="none">
+<ellipse cx="9" rx="9" ry="6.2" transform="rotate(0) rotate(32 9 0)"/>
+<ellipse cx="9" rx="9" ry="6.2" transform="rotate(60) rotate(32 9 0)"/>
+<ellipse cx="9" rx="9" ry="6.2" transform="rotate(120) rotate(32 9 0)"/>
+<ellipse cx="9" rx="9" ry="6.2" transform="rotate(180) rotate(32 9 0)"/>
+<ellipse cx="9" rx="9" ry="6.2" transform="rotate(240) rotate(32 9 0)"/>
+<ellipse cx="9" rx="9" ry="6.2" transform="rotate(300) rotate(32 9 0)"/>
+</g><circle r="3" fill="#84ffdc"/></svg>

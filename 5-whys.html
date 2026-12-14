@@ -3,167 +3,18 @@
 <head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self'">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="This fictional case reconstructs a sequence of events following a delivery. Assess which links the sensor records support and which require further investigation." />
+  <meta name="description" content="Why did storage requests fail across several regions, and where does the public evidence run out?" />
   <meta name="theme-color" content="#010704" />
   <meta name="color-scheme" content="dark" />
   <meta property="og:title" content="5 Whys — Case #001 | problem.me" />
-  <meta property="og:description" content="Follow a cold storage alert through evidence-based questions to uncover the process weakness behind a symptom." />
+  <meta property="og:description" content="Why did storage requests fail across several regions, and where does the public evidence run out?" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://problem.me/5-whys.html" />
   
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://problem.me/5-whys.html" />
-  <title>5 Whys — Case #001 | problem.me</title>
-<style>
-/* Shared visual tokens: canonical problem.me Case File palette + typography */
-:root{--bg:#060f16;--panel:#060f16;--surface-deep:#060f16;--surface-low:#060f16;--green:#84ffdc;--green2:#72efd1;--yellow:#ffe95b;--cream:#f2f0df;--muted:#9db6c3;--text:#bed0d9;--text2:#bed0d9;--line:#436676;--grid:#284654;--axis:#436676;--dim:#436676;--bad:#ff9f7d;--highlight-bg:#060f16;--bar-fill:#132c38;--bar-hot:#132c38;--max:980px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% 10%,#0c1c26 0,var(--bg) 46%);color:var(--green);font-family:"Courier New",Courier,monospace;line-height:1.5;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.018) 0,rgba(255,255,255,.018) 1px,transparent 1px,transparent 4px);opacity:.45}body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:98;background:radial-gradient(circle at center,transparent 55%,rgba(0,0,0,.42))}.wrap{width:min(calc(100% - 32px),var(--max));margin:auto}a{color:inherit}.blink{animation:blink .8s steps(1,end) infinite}@keyframes blink{50%{opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-header{position:sticky;top:0;z-index:20;background:rgba(13,34,46,.94);border-bottom:1px solid rgba(115,230,222,.24);backdrop-filter:blur(8px)}nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0}.brand{text-decoration:none;font-size:1.25rem;font-weight:700}.back{text-decoration:none;color:var(--cream);font-size:.875rem}.online{font-size:.875rem;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);margin-right:6px}
-.hero{padding:58px 0 30px}.prompt{color:var(--muted);font-size:.875rem;letter-spacing:.1em;text-transform:uppercase}.case{display:inline-block;margin:15px 0 9px;border:1px solid var(--yellow);color:var(--yellow);padding:5px 8px;font-size:.875rem}h1{margin:0;color:var(--cream);font-size:clamp(2.7rem,8vw,5.8rem);line-height:.88;letter-spacing:-.065em;text-transform:uppercase}h1 span{display:block;color:var(--green)}.lede{max-width:700px;color:var(--text);font-size:1.02rem;margin:22px 0}.meta{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#060f16}.meta div{padding:12px;border-right:1px solid var(--line)}.meta div:last-child{border:0}.meta small{display:block;color:var(--muted);font-size:.875rem}.meta strong{font-size:.875rem;color:var(--cream)}
-.story{padding:32px 0 70px}.scene{border:1px solid var(--line);background:#060f16;margin:12px 0;padding:22px;display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:center}.scene-no{color:var(--yellow);font-size:.875rem;margin-bottom:5px}.scene h2{margin:0 0 7px;color:var(--cream);font-size:1.15rem}.scene p{margin:0;color:var(--text);font-size:.9rem}.visual{min-height:120px;display:grid;place-items:center;text-align:center;white-space:pre;font-size:.875rem;line-height:1.15;color:var(--green)}.arrow{height:35px;display:grid;place-items:center;color:var(--yellow);font-size:1.25rem}.root{border:1px solid var(--yellow);padding:24px;background:var(--highlight-bg);margin:18px 0}.root .label{color:var(--yellow);font-size:.875rem}.root h2{color:var(--cream);margin:6px 0 4px;font-size:1.35rem}.root p{margin:0;color:var(--text)}.lesson{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}.box{border:1px solid var(--line);padding:20px;background:#060f16}.box h3{margin:0 0 12px;color:var(--cream);font-size:1rem}.translation{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:.875rem;padding:6px 0;border-bottom:1px dashed rgba(115,230,222,.18)}.translation:last-child{border:0}.translation span:nth-child(2){color:var(--yellow)}.rule{font-size:.9rem;color:var(--text)}.rule strong{color:var(--yellow)}
-.signal{width:118px;height:76px;position:relative;margin:auto;transform-origin:center bottom}.mug{position:absolute;left:-12px;bottom:3px;width:27px;height:27px;border:2px solid var(--green);font-size:.875rem;display:grid;place-items:center}.status{text-align:center;color:var(--yellow);font-size:.875rem;margin-top:8px}.mini-scene{width:100%;min-height:126px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px}.props{font-size:1.05rem;line-height:1.15;letter-spacing:.04em}.clue{font-size:.875rem;color:var(--muted);white-space:normal}
-footer{border-top:1px solid rgba(115,230,222,.2);padding:28px 0 40px;color:var(--muted);font-size:.875rem}.next{display:flex;justify-content:space-between;gap:16px;align-items:center}.next a{color:var(--cream)}
-@media(max-width:700px){.online{display:none}.hero{padding-top:38px}.meta{grid-template-columns:1fr 1fr}.meta div:nth-child(2){border-right:0}.meta div:nth-child(-n+2){border-bottom:1px solid var(--line)}.scene{grid-template-columns:1fr;padding:18px;gap:10px}.visual{min-height:100px}.lesson{grid-template-columns:1fr}.translation{grid-template-columns:1fr auto 1fr}.next{align-items:flex-start;flex-direction:column}}
-@media(max-width:390px){.wrap{width:min(calc(100% - 22px),var(--max))}.back{font-size:.875rem}.scene{padding:14px}.meta div{padding:9px}.translation{font-size:.875rem}}
+  <title>Microsoft Azure Storage · 5 Whys | problem.me</title>
 
-/* Shared case-file polish */
-*,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);color-scheme:dark}
-body{min-height:100vh;min-height:100svh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body::after{content:"";position:fixed;inset:0;z-index:98;pointer-events:none;background:radial-gradient(circle at center,transparent 56%,rgba(0,0,0,.38) 100%)}
-a{text-underline-offset:.2em}
-:where(a,button):focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
-.skip-link{position:fixed;top:10px;left:10px;z-index:120;padding:8px 10px;border:1px solid var(--yellow);background:var(--bg);color:var(--cream);font-size:.875rem;text-decoration:none;transform:translateY(-180%);transition:transform .15s ease}.skip-link:focus{transform:translateY(0)}
-header{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(115,230,222,.24);background:rgba(13,34,46,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-nav{min-height:58px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:10px 0}
-.brand{justify-self:start;color:var(--green);font-size:1.16rem;font-weight:700;text-decoration:none;white-space:nowrap}.back{justify-self:center;color:var(--cream);font-size:.875rem;text-decoration:none;white-space:nowrap}.online{justify-self:end;color:var(--muted);font-size:.875rem;white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(115,230,222,.65)}
-.blink{animation:sharedBlink .8s steps(1,end) infinite}@keyframes sharedBlink{50%{opacity:0}}
-.wrap{min-width:0}.hero h1,h1,h2,h3,p,strong,span{overflow-wrap:break-word}.meta{grid-template-columns:repeat(4,minmax(0,1fr))}.meta>div{min-width:0}.meta strong{display:block;line-height:1.35}.signal{flex:0 0 auto}
-.lesson>*,.case-intro>*,.resolution>*,.priority>*,.after>*,.decision>*,.pa-intro>*{min-width:0}.matrix-scroll,.chart-scroll,.fish-scroll{overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
-footer{margin-top:12px;border-top:1px solid rgba(115,230,222,.22);color:var(--muted)}.next{display:flex;align-items:center;justify-content:space-between;gap:16px 24px}.next>span{min-width:0}.footer-brand{color:var(--cream)}.next a{color:var(--green);text-decoration:none}
-@media(hover:hover) and (pointer:fine){.brand:hover,.back:hover,.next a:hover{color:var(--yellow)}}
-@media(max-width:760px){.wrap{width:min(calc(100% - 22px),var(--max))}nav{grid-template-columns:1fr auto;gap:10px}.brand{font-size:1.08rem}.back{justify-self:end;font-size:.875rem}.online{display:none}.hero{padding-top:34px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta div:nth-child(2){border-right:0}.meta div:nth-child(-n+2){border-bottom:1px solid var(--line)}.next{align-items:flex-start;flex-direction:column;gap:8px}}
-@media(max-width:420px){.wrap{width:min(calc(100% - 18px),var(--max))}nav{min-height:54px}.brand{font-size:1rem}.back{font-size:.875rem}.meta div{padding:9px 10px}.meta small{font-size:.875rem}.meta strong{font-size:.875rem}footer{font-size:.875rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
-.scene{grid-template-columns:150px minmax(0,1fr)}.visual{min-width:0}.root{overflow:hidden}
-@media(max-width:700px){.scene{grid-template-columns:1fr;gap:12px}.scene .visual{min-height:112px}.arrow{height:30px}.lesson{grid-template-columns:1fr}}
-@media(max-width:420px){.hero{padding-bottom:22px}.scene{padding:14px}.root{padding:18px 16px}.box{padding:16px}.translation{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;font-size:.875rem}}
-
-/* Unified case-file header shell — matches canonical homepage */
-:root{--shell-max:1160px}
-.header-wrap{width:min(calc(100% - 32px),var(--shell-max));margin-inline:auto;min-width:0}
-header nav{min-height:70px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0}
-header .brand{justify-self:start;flex:0 0 auto;color:var(--green);font-size:1.4rem;font-weight:700;letter-spacing:-.05em;text-decoration:none;white-space:nowrap}
-header .back{justify-self:center;min-height:44px;display:inline-flex;align-items:center;color:var(--cream);font-size:.875rem;text-decoration:none;white-space:nowrap}
-header .online{justify-self:end;color:var(--muted);font-size:.875rem;white-space:nowrap}
-header .dot{width:8px;height:8px;display:inline-block;margin-right:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(115,230,222,.8)}
-@media(hover:hover) and (pointer:fine){header .brand:hover,header .back:hover{color:var(--yellow)}}
-@media(max-width:640px){.header-wrap{width:min(calc(100% - 20px),var(--shell-max))}header nav{min-height:58px;grid-template-columns:1fr auto;gap:12px}header .brand{font-size:1.25rem}header .back{justify-self:end;font-size:.875rem}header .online{display:none}}
-@media(max-width:390px){header nav{gap:8px}header .back{font-size:.875rem}}
-
-/* Unified Case File hero identity — canonical */
-.hero{padding:50px 0 28px}
-.hero .prompt{margin:0;color:var(--muted);font-family:"Courier New",Courier,monospace;font-size:.875rem;font-weight:400;line-height:1.45;letter-spacing:.08em;text-transform:uppercase}
-.hero .case{display:block;margin:10px 0 0;padding:0;border:0;color:var(--yellow);font-family:"Courier New",Courier,monospace;font-size:.875rem;font-weight:400;line-height:1.45;letter-spacing:.08em;text-transform:uppercase}
-.hero h1{margin:12px 0 16px;color:var(--cream);font-family:"Courier New",Courier,monospace;font-size:clamp(2.8rem,8vw,6.2rem);font-weight:700;line-height:.86;letter-spacing:-.065em;text-transform:uppercase}
-.hero h1 span{display:block;margin:.18em 0 0;color:var(--green);font-family:inherit;font-size:.52em;font-weight:700;line-height:.98;letter-spacing:-.035em;text-transform:uppercase}
-@media(max-width:640px){.hero{padding:36px 0 24px}.hero .prompt,.hero .case{font-size:.875rem;letter-spacing:.065em}.hero h1{font-size:clamp(2.45rem,13vw,4.4rem);line-height:.88;margin-top:10px}.hero h1 span{font-size:.48em;line-height:1.02}}
-@media(max-width:390px){.hero .prompt,.hero .case{font-size:.875rem}.hero h1{font-size:clamp(2.25rem,12.5vw,3.75rem)}}
-
-
-/* Case navigation — shared across every Case File */
-.case-pager{
-  width:min(calc(100% - 32px),var(--max));
-  margin:0 auto 34px;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-  align-items:stretch;
-  border:1px solid var(--line);
-  background:var(--panel);
-}
-.case-pager a{
-  min-width:0;
-  min-height:72px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:3px;
-  padding:12px 14px;
-  color:var(--green);
-  text-decoration:none;
-}
-.case-pager a + a{border-left:1px solid var(--line)}
-.case-pager .pager-all{
-  min-width:170px;
-  align-items:center;
-  text-align:center;
-  color:var(--cream);
-}
-.case-pager .pager-next{
-  align-items:flex-end;
-  text-align:right;
-}
-.case-pager small{
-  color:var(--muted);
-  font-size:.875rem;
-  letter-spacing:.08em;
-}
-.case-pager strong{
-  max-width:100%;
-  color:inherit;
-  font-size:.875rem;
-  line-height:1.35;
-  overflow-wrap:anywhere;
-}
-.case-pager .pager-disabled{
-  min-height:72px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding:12px 14px;
-  color:var(--dim,var(--muted));
-  opacity:.42;
-}
-.case-pager .pager-disabled:last-child{
-  align-items:flex-end;
-  text-align:right;
-}
-@media(hover:hover) and (pointer:fine){
-  .case-pager a:hover{
-    background:rgba(115,230,222,.035);
-    color:var(--yellow);
-  }
-}
-@media(max-width:640px){
-  .case-pager{
-    width:min(calc(100% - 20px),var(--max));
-    grid-template-columns:1fr 1fr;
-  }
-  .case-pager .pager-all{
-    grid-column:1/-1;
-    grid-row:1;
-    min-width:0;
-    min-height:52px;
-    border-left:0;
-    border-bottom:1px solid var(--line);
-  }
-  .case-pager .pager-prev,
-  .case-pager .pager-disabled:first-child{
-    grid-column:1;
-    grid-row:2;
-  }
-  .case-pager .pager-next,
-  .case-pager .pager-disabled:last-child{
-    grid-column:2;
-    grid-row:2;
-    border-left:1px solid var(--line);
-  }
-  .case-pager a,
-  .case-pager .pager-disabled{min-height:68px;padding:10px}
-  .case-pager strong{font-size:.875rem}
-}
-</style>
 
 
 <link rel="stylesheet" href="site-nav.css?v=2035.5">
@@ -176,29 +27,20 @@ header .dot{width:8px;height:8px;display:inline-block;margin-right:6px;border-ra
 <link rel="icon" href="favicon.ico?v=2035" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="favicon.svg?v=2035" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="study.css?v=1">
+<link rel="stylesheet" href="outages.css">
 </head>
 <body class="pm-site pm-app pm-readonly-case">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="pm-global-header"><div class="pm-global-inner"><a class="pm-global-brand" href="index.html" aria-label="problem.me — Home">problem<em>.me</em></a><nav class="pm-global-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="academy.html">Learn</a><a href="techniques.html" aria-current="location">Techniques</a><a href="practice.html">Practice</a></nav></div></header>
 <nav class="pm-breadcrumbs" aria-label="Breadcrumb"><div class="pm-crumbs-inner"><a href="index.html">Home</a><span class="pm-crumb-sep" aria-hidden="true">/</span><a href="techniques.html">Techniques</a><span class="pm-crumb-sep" aria-hidden="true">/</span><span aria-current="location">5 Whys</span></div></nav>
-<main id="main-content">
-<section class="hero"><div class="wrap"><div class="case">CASE #001 // COLD STORAGE ALERT</div><h1>5 Whys<span>Cold storage temperature excursions</span></h1><p class="lede">This fictional case reconstructs a sequence of events following a delivery. Assess which links the sensor records support and which require further investigation.</p><div class="meta"><div><small>PURPOSE</small><strong>ROOT CAUSE</strong></div><div><small>DIFFICULTY</small><strong>EASY</strong></div><div><small>TIME</small><strong>15–30 MIN</strong></div><div><small>BEST FOR</small><strong>CAUSE CHAINS</strong></div></div></div></section>
-<section class="story"><div class="wrap">
-<div class="scene"><div class="visual"><div><div class="signal pm-illustrated"><img src="signal-0.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async"></div><div class="status">TEMPERATURE LOG</div></div></div><div><div class="scene-no">PROBLEM</div><h2>Cold room 2 exceeded its temperature limit.</h2><p>The temperature log shows three alerts after deliveries this week. Compare the readings with the door sensor log.</p></div></div>
-<div class="arrow">↓ WHY?</div>
-<div class="scene"><div class="visual"><div class="mini-scene"><div class="signal pm-illustrated"><img src="signal-1.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async"></div><div class="clue">HEAT TRANSFER</div></div></div><div><div class="scene-no">WHY #1</div><h2>Why did the temperature rise?</h2><p>Warm air entered during unloading. The cooling unit ran normally.</p></div></div>
-<div class="arrow">↓ WHY?</div>
-<div class="scene"><div class="visual"><div class="mini-scene"><div class="signal pm-illustrated"><img src="signal-2.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async"></div><div class="clue">DOOR SENSOR</div></div></div><div><div class="scene-no">WHY #2</div><h2>Why did warm air keep entering?</h2><p>The sensor recorded the door open for 18 minutes after unloading ended.</p></div></div>
-<div class="arrow">↓ WHY?</div>
-<div class="scene"><div class="visual"><div class="mini-scene"><div class="signal pm-illustrated"><img src="signal-3.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async"></div><div class="clue">SITE WALKTHROUGH</div></div></div><div><div class="scene-no">WHY #3</div><h2>Why did the door stay open?</h2><p>A walkthrough showed the door stays in place unless someone pulls it shut.</p></div></div>
-<div class="arrow">↓ WHY?</div>
-<div class="scene"><div class="visual"><div class="mini-scene"><div class="signal pm-illustrated"><img src="signal-0.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async"></div><div class="clue">HANDOVER CHECK</div></div></div><div><div class="scene-no">WHY #4</div><h2>Why was it left that way?</h2><p>The unloading checklist ends at stock entry. Closing the door depends on memory.</p></div></div>
-<div class="arrow">↓ WHY?</div>
-<div class="scene"><div class="visual"><div class="mini-scene"><div class="signal pm-illustrated"><img src="signal-1.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async"></div><div class="clue">CONTROL GAP</div></div></div><div><div class="scene-no">WHY #5</div><h2>Why can a missed step go undetected?</h2><p>The room has a temperature alarm but no door closer or alert for a prolonged opening.</p></div></div>
-<div class="root"><div class="label">PROVISIONAL EXPLANATION</div><h2>The process relies on memory.</h2><p>The temperature alarm catches the consequence. The process leaves the door open long enough for the same failure to recur.</p></div>
-<div class="scene"><div class="visual"><div><div class="signal pm-illustrated"><img src="signal-2.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async"></div><div class="status">VERIFICATION</div></div></div><div><div class="scene-no">COUNTERMEASURE</div><h2>Test a self-closing door.</h2><p>Add a closure check to the handover. Compare door-open times and temperature alerts over the next 20 deliveries.</p></div></div>
-<div class="lesson"><div class="box"><h3>Applying this at work</h3><div class="translation"><span>Temperature alert</span><span>→</span><span>Your incident</span></div><div class="translation"><span>Warm air</span><span>→</span><span>Immediate cause</span></div><div class="translation"><span>Open door</span><span>→</span><span>Process failure</span></div><div class="translation"><span>No auto-close</span><span>→</span><span>Systemic cause</span></div></div><div class="box"><h3>Remember</h3><p class="rule"><strong>The number of questions depends on the evidence.</strong> Ask enough whys to reach something useful and evidence-based. Stop if the chain becomes speculation, branches into multiple causes, or you reach something outside the problem's scope.</p></div></div>
-</div></section>
-
-<section class="study-note study-wide" aria-labelledby="study-title"><p class="study-label">Worked analysis · fictional data</p><h2 id="study-title">Testing the proposed mechanism</h2><p>The sensor establishes how long the door remained open. It cannot establish why staff left it open or whether the incoming stock also raised the room temperature. The checklist provides evidence about the procedure, not direct evidence of staff behaviour.</p><p>Compare deliveries with similar stock temperatures and volumes but different door-open durations. If alerts persist when the door closes promptly, reassess the contribution of the incoming load and cooling capacity.</p><div class="study-refs"><p class="study-label">Further reading on the method</p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/27590189/" rel="noopener noreferrer">Card, A. J. (2017). The problem with ‘5 whys’. BMJ Quality &amp; Safety, 26, 671–677.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/27340202/" rel="noopener noreferrer">Peerally, M. F., et al. (2017). The problem with root cause analysis. BMJ Quality &amp; Safety, 26, 417–422.</a></li></ul></div></section>
-<section class="wrap readonly-close" aria-label="Continue learning"><p class="readonly-summary"><strong>CASE STUDY COMPLETE</strong> Review the method in the field guide or compare it with another case.</p><div class="readonly-actions"><a class="readonly-action readonly-action--primary" href="articles/5-whys.html">Read the field guide →</a><a class="readonly-action readonly-action--secondary" href="techniques.html">All four techniques →</a></div></section></main><nav class="case-pager readonly-pager" aria-label="Case file navigation"><a class="pager-all" href="techniques.html">All techniques</a><a class="pager-next" href="fishbone.html">Next case →</a></nav><footer class="pm-global-footer"><div class="pm-footer-inner"><div><a href="index.html" class="pm-footer-title" style="text-decoration:none"><span class="pm-footer-word">problem</span><span class="pm-footer-dot">.me</span></a><p>Same problems. Clearer thinking.</p></div><nav aria-label="Site information"><a href="features.html">What’s Inside</a><a href="privacy.html">Privacy</a></nav></div></footer></body></html>
+<main id="main-content" class="wrap report">
+<section class="hero"><div><div class="case">Incident study 01 / 13–14 December 2026</div><h1>5 Whys<span>Microsoft Azure Storage</span></h1><p class="lede">Why did storage requests fail across several regions, and where does the public evidence run out?</p><p class="source">Primary source · <a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener noreferrer">Microsoft Azure · Initial mitigation report · YG6T-SK8</a></p></div><img src="signal-0.svg?v=4" width="360" height="240" alt=""></section>
+<section><p class="study-label">Provider account · All times UTC</p><h2>Reported impact</h2><p>Microsoft reports that some storage resources became unavailable between approximately 17:20 UTC on 13 December and 04:30 UTC the next day. This is the overall incident window. Individual customers experienced different levels and durations of impact.</p><p>Independent teaching analysis based on the public record available on 14 December 2026. The initial update may be revised as the investigation progresses. The method and interpretation below are Problem.me’s own.</p></section>
+<section class="study-note"><p class="study-label">5 Whys / Worked example</p><h2>Reconstruct the causal chain</h2><ol class="step-list "><li><h3>01 · Why did requests fail?</h3><p>Some storage resources could no longer serve requests. Failed operations and elevated latency were customer-visible symptoms.</p></li>
+<li><h3>02 · Why was serving capacity lost?</h3><p>Affected servers entered an unhealthy state. The available record supports a server-level failure in a subset of the fleet.</p></li>
+<li><h3>03 · Why did those servers become unhealthy?</h3><p>The host management agent, RDAgent, terminated unexpectedly or could not start. Microsoft identified this failure mode during the response.</p></li>
+<li><h3>04 · Why did the agent fail?</h3><p>Microsoft found indications of memory corruption. This is a provisional explanation for the agent behaviour. The report does not establish a complete mechanism.</p></li>
+<li><h3>05 · What triggered the corruption?</h3><p>Unresolved in the initial report. A deployment pause at 19:20 UTC coincided with stabilization in new failures. The timing alone cannot identify a particular change.</p></li></ol></section>
+<section><p class="study-label">Critical appraisal</p><h2>What would you need before naming a specific change as the root cause?</h2><details><summary>Compare your reasoning with the analysis</summary><p>Compare affected and unaffected hosts by change exposure, agent version and failure time. Look for independent evidence linking a specific change to the observed corruption. A successful recovery procedure establishes that service can be restored. It does not explain what initiated the failure.</p></details><h3>Conclusion and limits</h3><p>The strongest supported conclusion is that host-agent failures impaired storage availability. Record the initiating defect as unresolved and revisit the analysis when Microsoft publishes further evidence.</p></section>
+<section class="study-note"><h2>Sources and further reading</h2><p><a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener noreferrer">Microsoft Azure · Initial mitigation report · YG6T-SK8</a> · 13–14 December 2026</p><div class="study-refs"><p class="study-label">Further reading on the method</p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/27590189/" rel="noopener noreferrer">Card, A. J. (2017). The problem with ‘5 whys’. BMJ Quality &amp; Safety, 26, 671–677.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/27340202/" rel="noopener noreferrer">Peerally, M. F., et al. (2017). The problem with root cause analysis. BMJ Quality &amp; Safety, 26, 417–422.</a></li></ul></div></section>
+<div class="readonly-actions"><a class="readonly-action readonly-action--primary" href="articles/5-whys.html">Read the field guide →</a><a class="readonly-action" href="techniques.html">All techniques →</a></div></main><nav class="case-pager readonly-pager" aria-label="Case file navigation"><a class="pager-all" href="techniques.html">All techniques</a><a class="pager-next" href="fishbone.html">Next case →</a></nav><footer class="pm-global-footer"><div class="pm-footer-inner"><div><a href="index.html" class="pm-footer-title" style="text-decoration:none"><span class="pm-footer-word">problem</span><span class="pm-footer-dot">.me</span></a><p>Same problems. Clearer thinking.</p></div><nav aria-label="Site information"><a href="features.html">What’s Inside</a><a href="privacy.html">Privacy</a></nav></div></footer></body></html>

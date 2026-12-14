@@ -192,3 +192,44 @@ body.pm-academy main .ev-chip.emphasis {border-color:#478d81;color:var(--ds-acce
 body.pm-site main .pm-journey-card strong {color:var(--paper)}
 body.pm-site main .pm-journey-card .pm-journey-desc {color:var(--ds-copy)}
 body:is(.pm-site,.pm-academy) main :is(.ac-card,.ac-step,.ev-case-body,.feature-path,.pm-journey-card) a:not(.ac-link):hover {color:var(--paper)}
+
+/* The wordmark repeats the loop geometry of the home page illustration. */
+body :is(.pm-global-header .pm-global-brand,.pm-global-footer .pm-footer-title) {
+  align-items:center;
+  --pm-loop:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-20%20-20%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%22.6%22%3E%3Cstop%20stop-color%3D%22%23b4baff%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%2399eaff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2370ffd1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20stroke%3D%22url(%23g)%22%20stroke-width%3D%221.65%22%20fill%3D%22none%22%3E%3Cellipse%20cx%3D%229%22%20rx%3D%229%22%20ry%3D%226.2%22%20transform%3D%22rotate(0)%20rotate(32%209%200)%22%2F%3E%3Cellipse%20cx%3D%229%22%20rx%3D%229%22%20ry%3D%226.2%22%20transform%3D%22rotate(60)%20rotate(32%209%200)%22%2F%3E%3Cellipse%20cx%3D%229%22%20rx%3D%229%22%20ry%3D%226.2%22%20transform%3D%22rotate(120)%20rotate(32%209%200)%22%2F%3E%3Cellipse%20cx%3D%229%22%20rx%3D%229%22%20ry%3D%226.2%22%20transform%3D%22rotate(180)%20rotate(32%209%200)%22%2F%3E%3Cellipse%20cx%3D%229%22%20rx%3D%229%22%20ry%3D%226.2%22%20transform%3D%22rotate(240)%20rotate(32%209%200)%22%2F%3E%3Cellipse%20cx%3D%229%22%20rx%3D%229%22%20ry%3D%226.2%22%20transform%3D%22rotate(300)%20rotate(32%209%200)%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%223%22%20fill%3D%22%2384ffdc%22%2F%3E%3C%2Fsvg%3E");
+}
+body :is(.pm-global-header .pm-global-brand,.pm-global-footer .pm-footer-title)::before {
+  content:"";
+  width:1.46em;height:1.46em;flex:none;margin-right:.24em;
+  background:var(--pm-loop) center/contain no-repeat;
+}
+body .pm-global-footer .pm-footer-title .pm-footer-word {color:var(--paper)}
+body :is(.pm-global-brand,.pm-footer-title):is(:hover,:focus-visible),
+body .pm-global-footer .pm-footer-title:is(:hover,:focus-visible) .pm-footer-word {color:var(--ice)}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  body :is(.pm-global-header .pm-global-brand em,.pm-global-footer .pm-footer-title .pm-footer-dot) {
+    background:linear-gradient(105deg,var(--ds-accent),var(--ice) 27%,#b4baff 43%,var(--ice) 55%,var(--ds-accent) 72%);
+    background-size:240% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    padding-right:.07em;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body :is(.pm-global-brand,.pm-footer-title)::before {
+    animation:pm-loop-turn 24s linear infinite;
+    transition:scale .35s ease,filter .35s ease;
+  }
+  body :is(.pm-global-brand,.pm-footer-title):is(:hover,:focus-visible)::before {
+    scale:1.12;filter:drop-shadow(0 0 5px #84ffdc77);
+  }
+  body :is(.pm-global-brand em,.pm-footer-title .pm-footer-dot) {
+    animation:pm-spectral-shift 7s ease-in-out infinite;
+  }
+}
+@keyframes pm-loop-turn {to {transform:rotate(1turn)}}
+@keyframes pm-spectral-shift {0%,100% {background-position:0% 50%} 50% {background-position:100% 50%}}
+@media print,(forced-colors:active) {
+  body :is(.pm-global-header .pm-global-brand em,.pm-global-footer .pm-footer-title .pm-footer-dot) {
+    color:inherit;background:none;
+  }
+}

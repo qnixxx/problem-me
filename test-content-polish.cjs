@@ -3,14 +3,14 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('n
 const root=__dirname;
 const pages=[
 'index.html','techniques.html',
-'5-whys.html','fishbone.html','pareto.html','kepner-tregoe.html',
-'articles/5-whys.html','articles/fishbone.html','articles/pareto.html','articles/kepner-tregoe.html',
+'5-whys.html','fishbone.html','pareto.html','comparison.html',
+'articles/5-whys.html','articles/fishbone.html','articles/pareto.html','articles/comparison.html',
 'privacy.html','features.html',
-'academy.html','foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html',
+'explore.html','foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html',
 'evidence-lab.html','lab-signin.html','lab-warehouse.html','lab-migration.html',
 'special-investigation-3sat.html'
 ];
-const cases=['5-whys.html','fishbone.html','pareto.html','kepner-tregoe.html'];
+const cases=['5-whys.html','fishbone.html','pareto.html','comparison.html'];
 const guides=pages.filter(p=>p.startsWith('articles/'));
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const robots=fs.readFileSync(path.join(root,'robots.txt'),'utf8');
@@ -38,6 +38,9 @@ for(const p of pages){
  }
  assert(head.includes('name="twitter:card" content="summary_large_image"'),p+' large preview');
  assert(fs.existsSync(path.join(root,'problem-me-orbit.jpg')),'social artwork is packaged');
+ assert(!/\b(?:academy|course structure|kepner.tregoe)\b/i.test(head.match(/<title>(.*?)<\/title>/i)[1]),p+' independent title');
+ assert(html.includes('explore.html#sources'),p+' sources in footer');
+ assert(!/href="(?:\.\.\/)?(?:articles\/)?(?:academy|kepner-tregoe)\.html/.test(html),p+' links directly to current pages');
  assert(!pattern.test(head),p+' should be indexable');
  assert(!/\bv(?:0|2)\.\d+(?:\.\d+)?\b/i.test(html),p+' must not mention a superseded version');
  assert(head.includes('https://problem.me/'+(p==='index.html'?'':p)),p+' canonical or social URL');
@@ -57,7 +60,7 @@ for(const p of pages){
  const primary=html.match(/<nav class="pm-global-nav"[^>]*>([\s\S]*?)<\/nav>/);
  assert(primary,p+' primary nav exists');
  const items=[...primary[1].matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(items,['index.html','academy.html','techniques.html','practice.html'].map(x=>prefix+x),p+' same four top-level destinations');
+ assert.deepEqual(items,['index.html','explore.html','techniques.html','practice.html'].map(x=>prefix+x),p+' same four top-level destinations');
  if(p!=='index.html'){
    assert(html.includes('class="pm-breadcrumbs"'),p+' contextual breadcrumb');
    assert(html.includes('class="pm-crumbs-inner"'),p+' breadcrumb trail');
@@ -91,15 +94,15 @@ for(const [i,page] of cases.entries()){
 }
 for(const p of ['foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html']){
  const html=fs.readFileSync(path.join(root,p),'utf8');
- assert(html.includes('ac-shell ac-hero-split'),'Academy cover split on '+p);
- assert(html.includes('class="ac-hero-portrait"'),'Academy signal cover on '+p);
+ assert(html.includes('ac-shell ac-hero-split'),'Explore cover split on '+p);
+ assert(html.includes('class="ac-hero-portrait"'),'Explore signal cover on '+p);
  assert(/class="ac-hero-portrait">\s*<img[^>]*alt=""/.test(html),'decorative cover art on '+p);
 }
 const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const feature=fs.readFileSync(path.join(root,'features.html'),'utf8');
 assert(home.includes('application-version" content="1.0"'),'v1.0 release metadata');
 assert(home.includes('class="field"')&&fs.existsSync(path.join(root,'field.svg')),'home orbital illustration');
-assert(feature.includes('Course structure') && feature.includes('id="overview"'),'course overview');
+assert(feature.includes('Inside problem.me') && feature.includes('id="overview"'),'project overview');
 assert(!feature.includes('RELEASE HISTORY') && !feature.includes('class="timeline"'),'no historical release timeline');
 assert(fs.existsSync(path.join(root,'brand.css')),'current design stylesheet');
 assert(!fs.readdirSync(root).some(n=>/^RELEASE-v/i.test(n)),'release history documents removed from production tree');
@@ -110,36 +113,36 @@ const design=fs.readFileSync(path.join(root,'design.css'),'utf8');
 assert(design.includes('prefers-reduced-motion:no-preference'),'wordmark motion preference');
 for(const animation of ['pm-loop-turn','pm-spectral-shift'])assert(design.includes('@keyframes '+animation),animation);
 assert(!fs.readdirSync(root).some(n=>n.endsWith('.js')),'site root has no application JavaScript');
-const academy=fs.readFileSync(path.join(root,'academy.html'),'utf8');
+const academy=fs.readFileSync(path.join(root,'explore.html'),'utf8');
 const pathfinder=fs.readFileSync(path.join(root,'choose-method.html'),'utf8');
 const professionals=fs.readFileSync(path.join(root,'professional-cases.html'),'utf8');
 const practice=fs.readFileSync(path.join(root,'practice.html'),'utf8');
 const glossary=fs.readFileSync(path.join(root,'glossary.html'),'utf8');
-assert(home.includes('href="academy.html"'),'Academy visible on home');
+assert(home.includes('href="explore.html"'),'Explore visible on home');
 assert(academy.includes('href="foundations.html"')&&academy.includes('href="professional-cases.html"'),'learning path navigation');
-assert(academy.includes('id="sources"'),'Academy maintains source section');
-for(const term of ['ITIL®','PeopleCert','Kepner–Tregoe','Kepner-Tregoe, Inc.','ASQ','not affiliated with','independent teaching material']){
- assert(academy.includes(term),'Academy attribution mentions '+term);
+assert(academy.includes('id="sources"'),'Explore maintains source section');
+for(const term of ['ITIL®','PeopleCert','Kepner–Tregoe','Kepner-Tregoe, Inc.','ASQ','not affiliated with','independent field guide']){
+ assert(academy.includes(term),'Explore attribution mentions '+term);
 }
-const ktGuide=fs.readFileSync(path.join(root,'articles/kepner-tregoe.html'),'utf8');
-assert(ktGuide.includes('href="../academy.html#sources"'),'KT Field Guide links to attribution');
-assert(ktGuide.includes('not an official or accredited'),'KT guide independently positioned');
-assert(pathfinder.includes('Pareto Analysis')&&pathfinder.includes('Problem Analysis'),'method-selection content');
+const comparisonGuide=fs.readFileSync(path.join(root,'articles/comparison.html'),'utf8');
+assert(comparisonGuide.includes('href="../explore.html#sources"'),'Comparison field guide links to attribution');
+assert(comparisonGuide.includes('Problem.me created the depot example'),'Comparison guide independently positioned');
+assert(pathfinder.includes('Pareto Analysis')&&pathfinder.includes('Comparative diagnosis'),'method-selection content');
 assert((professionals.match(/class="ac-case"/g)||[]).length===4,'four professional cases');
 assert((practice.match(/class="ac-quiz"/g)||[]).length===8,'eight self-checks');
 assert((practice.match(/<details>/g)||[]).length===8,'eight native disclosure answers');
 assert((glossary.match(/class="ac-term"/g)||[]).length===22,'22 glossary definitions');
-for(const p of ['academy.html','foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html']){
+for(const p of ['explore.html','foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html']){
  const html=fs.readFileSync(path.join(root,p),'utf8');
  checkSheet(html,p,'academy.css');
- assert(html.includes('Skip to content'),'Academy keyboard skip '+p);
- assert(html.includes('href="academy.html"'),'Academy navigation '+p);
+ assert(html.includes('Skip to content'),'Explore keyboard skip '+p);
+ assert(html.includes('href="explore.html"'),'Explore navigation '+p);
 }
 const labs=['lab-signin.html','lab-warehouse.html','lab-migration.html'];
 const labHub=fs.readFileSync(path.join(root,'evidence-lab.html'),'utf8');
 assert(practice.includes('href="evidence-lab.html"'),'Evidence Lab discoverable from Practice');
-assert(academy.includes('05 / INVESTIGATE THE EVIDENCE'),'fifth Academy chapter');
-assert((academy.match(/class="ac-card"/g)||[]).length===11,'Academy has 11 learning and method cards');
+assert(academy.includes('Did the new booking system shorten the queue?'),'original public service example');
+assert((academy.match(/class="ac-card"/g)||[]).length===11,'Explore has seven questions and four method cards');
 assert((labHub.match(/class="ev-case"/g)||[]).length===3,'Evidence Lab has three scenario cards');
 for(const p of labs){
  const html=fs.readFileSync(path.join(root,p),'utf8');
@@ -167,9 +170,9 @@ for(const page of labs){
 }
 assert(labHub.includes('id="investigation-route"'),'shared investigation learning route');
 assert(!home.includes('NO INPUT. JUST INSIGHT_'),'homepage uses learning-first language');
-assert(!academy.includes('STILL COMPLETELY READ-ONLY_'),'Academy does not foreground platform restrictions');
+assert(!academy.includes('STILL COMPLETELY READ-ONLY_'),'Explore does not foreground platform restrictions');
 assert(!labHub.includes('NO DATA ENTRY'),'Lab uses investigator-first labels');
-for(const p of ['5-whys.html','fishbone.html','pareto.html','kepner-tregoe.html']){
+for(const p of ['5-whys.html','fishbone.html','pareto.html','comparison.html']){
  const html=fs.readFileSync(path.join(root,p),'utf8');
  assert(!html.includes('READ-ONLY CASE STUDY'),p+' editorial case label');
 }

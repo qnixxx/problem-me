@@ -12,12 +12,12 @@ const server=http.createServer((req,res)=>{
  if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
  fs.readFile(file,(err,bytes)=>{res.writeHead(err?404:200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(err?'Missing':bytes);});
 });
-const routes=['index.html','techniques.html','5-whys.html','fishbone.html','pareto.html','kepner-tregoe.html',
-'articles/5-whys.html','articles/fishbone.html','articles/pareto.html','articles/kepner-tregoe.html',
+const routes=['index.html','techniques.html','5-whys.html','fishbone.html','pareto.html','comparison.html',
+'articles/5-whys.html','articles/fishbone.html','articles/pareto.html','articles/comparison.html',
 'privacy.html','features.html',
-'academy.html','foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html',
+'explore.html','foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html',
 'evidence-lab.html','lab-signin.html','lab-warehouse.html','lab-migration.html','special-investigation-3sat.html'];
-const cases=['5-whys.html','fishbone.html','pareto.html','kepner-tregoe.html'];
+const cases=['5-whys.html','fishbone.html','pareto.html','comparison.html'];
 async function checkBrands(page,route,motion){
  for(const selector of ['.pm-global-brand','.pm-footer-title']){
   const brand=page.locator(selector);
@@ -69,7 +69,7 @@ async function checkArt(page,selector,signals){
     assert.equal(await page.locator('main').count(),1,route+' main landmark');
     assert.equal(await page.locator('.pm-global-header').count(),1,route+' consistent global header');
     assert.equal(await page.locator('.pm-global-nav a').count(),4,route+' four top-level links');
-    assert.deepEqual(await page.locator('.pm-global-nav a').allTextContents(),['Home','Learn','Techniques','Practice'],route+' predictable nav labels');
+    assert.deepEqual(await page.locator('.pm-global-nav a').allTextContents(),['Home','Explore','Methods','Practice'],route+' predictable nav labels');
     if(width<=390){
       const header=await page.locator('.pm-global-header').evaluate(el=>{
         const nav=el.querySelector('.pm-global-nav');
@@ -88,6 +88,7 @@ async function checkArt(page,selector,signals){
       }
     }
     assert.equal(await page.locator('.pm-global-footer').count(),1,route+' one compact footer');
+    assert.equal(await page.locator('.pm-global-footer a[href$="explore.html#sources"]').count(),1,route+' sources link');
     await checkBrands(page,route,false);
     if(route!=='index.html'){
       assert.equal(await page.locator('.pm-breadcrumbs').count(),1,route+' breadcrumbs');
@@ -170,16 +171,16 @@ async function checkArt(page,selector,signals){
    assert.equal(await page.locator('.feature-link').count(),4,'learning resources including 3-SAT');
    assert.equal(await page.locator('.feature-principles li').count(),3,'v1.0 approach');
    assert.equal(await page.locator('article.release,.timeline').count(),0,'feature page contains no historical release timeline');
-   assert(await page.getByRole('heading',{name:/Course structure/}).isVisible(),'v1.0 feature overview visible');
-   await page.goto(base+'/academy.html');
-   assert(await page.locator('main').isVisible(),'Academy content visible');
-   assert.equal(await page.locator('.ac-card').count(),11,'Academy curriculum and method cards');
+   assert(await page.getByRole('heading',{name:/Inside problem.me/}).isVisible(),'v1.0 feature overview visible');
+   await page.goto(base+'/explore.html');
+   assert(await page.locator('main').isVisible(),'Explore content visible');
+   assert.equal(await page.locator('.ac-card').count(),11,'Explore questions and method cards');
    for(const p of ['foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html']){
       await page.goto(base+'/'+p);
       assert.equal(await page.locator('.ac-hero-portrait img').count(),1,p+' illustration-led editorial hero');
       assert(await page.locator('.ac-hero-portrait img').evaluate(img=>img.complete&&img.naturalWidth>0),p+' hero illustration loaded');
    }
-   await page.goto(base+'/academy.html');
+   await page.goto(base+'/explore.html');
    await page.goto(base+'/professional-cases.html');
    assert.equal(await page.locator('article.ac-case').count(),4,'four professional cases');
    await page.goto(base+'/practice.html');
@@ -202,9 +203,9 @@ async function checkArt(page,selector,signals){
    assert(await page.locator('table.sat-table').isVisible(),'truth table becomes visible');
    assert.equal(await page.locator('input,textarea,form,select,button,script').count(),0,'3-SAT lesson contains no user input or scripts');
    await page.goto(base+'/glossary.html');
-   assert.equal(await page.locator('.ac-term').count(),22,'Academy glossary');
+   assert.equal(await page.locator('.ac-term').count(),22,'Explore glossary');
    await page.goto(base+'/index.html');
-   assert.equal(await page.locator('#start a[href="academy.html"]').count(),1,'Academy homepage discovery');
+   assert.equal(await page.locator('#start a[href="explore.html"]').count(),1,'Explore homepage discovery');
    assert.equal(await page.locator('#start a[href="techniques.html"]').count(),1,'technique homepage discovery');
    assert.equal(await page.locator('#start a[href="practice.html"]').count(),1,'practice homepage discovery');
    await page.goto(base+'/evidence-lab.html');
@@ -235,6 +236,13 @@ async function checkArt(page,selector,signals){
    console.log('PASS problem.me v1.0 at '+width+'px: '+routes.length+' routes, no inputs, storage or external requests');
    await ctx.close();
   }
+  const legacy=await browser.newPage();
+  for(const [old,current] of [['academy','explore'],['kepner-tregoe','comparison'],['articles/kepner-tregoe','articles/comparison']]){
+    await legacy.goto(base+'/'+old+'.html');
+    await legacy.waitForURL(base+'/'+current+'.html',{timeout:5000});
+    assert(await legacy.locator('main h1').isVisible(),old+' reaches the replacement page');
+  }
+  await legacy.close();
   const motion=await browser.newContext({viewport:{width:1280,height:800},reducedMotion:'no-preference'});
   try{
     const page=await motion.newPage();

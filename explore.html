@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<meta name="theme-color" content="#010704"><meta name="color-scheme" content="dark">
+<meta name="description" content="Explore practical questions about recurring failures, competing explanations and decisions across services, logistics and technology.">
+<link rel="canonical" href="https://problem.me/explore.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Explore problems | problem.me"><meta property="og:description" content="Explore practical questions about recurring failures, competing explanations and decisions across services, logistics and technology.">
+<meta property="og:url" content="https://problem.me/explore.html">
+
+<link rel="stylesheet" href="academy.css?v=2035.5"><title>Explore problems | problem.me</title>
+<link rel="stylesheet" href="site-structure.css?v=2035.5">
+<link rel="stylesheet" href="studio.css?v=2035.5">
+<link rel="stylesheet" href="design.css?v=2035.6">
+<link rel="icon" href="favicon.ico?v=2035.7" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="favicon.svg?v=2035.7" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="study.css?v=1">
+<meta property="og:image" content="https://problem.me/problem-me-orbit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="problem.me — Problem management and root cause analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://problem.me/problem-me-orbit.jpg">
+<meta name="twitter:image:alt" content="problem.me — Problem management and root cause analysis">
+</head><body class="pm-academy">
+<a class="ac-skip" href="#main-content">Skip to content</a>
+<header class="pm-global-header"><div class="pm-global-inner"><a class="pm-global-brand" href="index.html" aria-label="problem.me — Home">problem<em>.me</em></a><nav class="pm-global-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="explore.html" aria-current="page">Explore</a><a href="techniques.html">Methods</a><a href="practice.html">Practice</a></nav></div></header>
+<nav class="pm-breadcrumbs" aria-label="Breadcrumb"><div class="pm-crumbs-inner"><a href="index.html">Home</a><span class="pm-crumb-sep" aria-hidden="true">/</span><span aria-current="location">Explore</span></div></nav>
+<main id="main-content">
+<section class="ac-hero"><div class="ac-shell ac-hero-grid"><div>
+<p class="ac-kicker">Explore / Problems in context</p><h1>Start with<span>a question</span></h1>
+<p class="ac-lede">What changed, who felt it and which explanation fits? Pick the question closest to yours. Each example shows what you can conclude and where the evidence runs out.</p>
+<div class="ac-actions"><a class="ac-link primary" href="#start">Find a question →</a><a class="ac-link" href="#sources">How we use sources →</a></div></div>
+<figure class="ac-figure"><img src="signal-1.svg?v=4" width="360" height="240" alt=""><figcaption>FIELD NOTES / EVIDENCE AND UNCERTAINTY</figcaption></figure></div></section>
+<div class="ac-shell">
+<section class="ac-section" id="start"><p class="ac-kicker">Investigations</p><h2>Explain a pattern</h2><div class="ac-grid"><article class="ac-card"><span class="ac-kicker">Recurring faults</span><h3>Why did it happen again?</h3><p>A restart restored service. What changed during the restart and what could still cause a repeat?</p><a href="foundations.html">Investigate recurrence →</a></article>
+<article class="ac-card"><span class="ac-kicker">Competing explanations</span><h3>What would change your mind?</h3><p>Compare two regions after a sign-in failure. Which observation would rule out your first explanation?</p><a href="lab-signin.html">Inspect the sign-in records →</a></article>
+<article class="ac-card"><span class="ac-kicker">Quality</span><h3>Where is the error rate highest?</h3><p>A busy shift can record the most errors while making fewer mistakes per order. Compare warehouse shifts on the same basis.</p><a href="lab-warehouse.html">Compare the shifts →</a></article>
+<article class="ac-card"><span class="ac-kicker">Impact</span><h3>Where did recovery time go?</h3><p>Break a storage outage into intervals. Does the longest phase also account for the greatest disruption?</p><a href="pareto.html">Inspect the timeline →</a></article>
+</div></section>
+<section class="ac-section" id="decisions"><p class="ac-kicker">Decisions</p><h2>Choose what to do next</h2><div class="ac-grid three"><article class="ac-card"><span class="ac-kicker">Decisions</span><h3>Which option can we defend?</h3><p>One migration offer costs less but fails a requirement. Test whether a change of priorities alters the decision.</p><a href="lab-migration.html">Weigh the options →</a></article>
+<article class="ac-card"><span class="ac-kicker">Verification</span><h3>When can we close the case?</h3><p>Payment failures peak at 14:00. Decide how long to monitor the service after a change and which results would count as recovery.</p><a href="professional-cases.html">Read the fictional cases →</a></article>
+<article class="ac-card"><span class="ac-kicker">Uncertainty</span><h3>Which question comes first?</h3><p>Distinguish a question about causes from one about priorities. Choose a method that can answer it.</p><a href="choose-method.html">Choose a method →</a></article>
+</div></section>
+<section class="study-note" aria-labelledby="study-title"><p class="study-label">A fictional example / Public services</p><h2 id="study-title">Did the new booking system shorten the queue?</h2>
+<p>A library switches to online appointments. Average waiting time at the desk falls from 18 minutes to six. The manager wants to expand the system to every branch.</p>
+<p>The desk clock starts when visitors arrive. It misses the three days they now wait for a slot and anyone who gives up before booking. The measured improvement is real for visitors at the desk. The effect on access is still unclear.</p>
+<p><strong>Before expanding</strong>, compare time from first request to completed visit across similar branches. Include abandoned requests and check whether walk-in visitors can still get help.</p></section>
+<section class="ac-section" id="principles"><p class="ac-kicker">Field checklist</p><h2>Review an investigation</h2>
+<div class="ac-steps">
+<div class="ac-step"><small>01</small><strong>Observe</strong><p>Describe the deviation without explaining it away.</p></div>
+<div class="ac-step"><small>02</small><strong>Scope</strong><p>Establish where, when and how often it occurs—and where it does not.</p></div>
+<div class="ac-step"><small>03</small><strong>Hypothesize</strong><p>Map plausible causes without voting them into facts.</p></div>
+<div class="ac-step"><small>04</small><strong>Test</strong><p>Find evidence that could support or contradict the explanation.</p></div>
+<div class="ac-step"><small>05</small><strong>Control</strong><p>Reduce harm now; plan a durable correction separately.</p></div>
+<div class="ac-step"><small>06</small><strong>Verify</strong><p>Define the outcome and observation period before declaring success.</p></div>
+</div>
+<div class="ac-note"><strong>OUR STANDARD</strong><p>Keep the observation, the explanation and the proposed action separate. Record what you would expect to see if the explanation were wrong.</p></div></section>
+<section class="ac-section" id="simulation"><p class="ac-kicker">GUIDED INVESTIGATIONS</p><h2>Make the next judgment yourself.</h2>
+<p>Reading a finished case builds understanding. The Evidence Lab adds three staged scenarios in which you inspect records, weigh competing explanations, reveal consequences of your choices and finish with a verification-focused debrief.</p>
+<div class="ac-note"><strong>FOLLOW THE EVIDENCE</strong><p>Examine the details, challenge your first explanation and compare the consequences of each choice. The goal is defensible reasoning, not guessing correctly.</p></div>
+<div class="ac-actions"><a class="ac-link primary" href="evidence-lab.html">Open the Evidence Lab →</a><a class="ac-link" href="lab-signin.html">Start LAB 01 →</a></div></section>
+<section class="ac-section" id="library"><p class="ac-kicker">METHODS LIBRARY</p><h2>Four approaches to analysis</h2>
+<div class="ac-grid">
+<div class="ac-card"><h3>5 Whys</h3><p>Follow one defensible causal chain; do not mistake five steps for proof.</p><a href="articles/5-whys.html">Field Guide →</a></div>
+<div class="ac-card"><h3>Fishbone</h3><p>Organize possible causes before choosing which ones deserve a test.</p><a href="articles/fishbone.html">Field Guide →</a></div>
+<div class="ac-card"><h3>Pareto</h3><p>Rank recurring burdens using a consistent measure; priority is not causality.</p><a href="articles/pareto.html">Field Guide →</a></div>
+<div class="ac-card"><h3>Comparison</h3><p>Compare deviations and make decisions with distinct, explicit criteria.</p><a href="articles/comparison.html">Field Guide →</a></div>
+</div><p>Prefer to start with a case? <a href="techniques.html">Visit the Method library</a>. Need a definition? <a href="glossary.html">Open the glossary</a>.</p></section>
+<section class="ac-section" id="sources"><p class="ac-kicker">Sources and independence</p><h2>How to read the evidence</h2>
+<p>Problem.me is an independent field guide. We are not affiliated with the organisations we discuss. A citation identifies a source. It does not imply endorsement, sponsorship or accreditation.</p>
+<p><strong>Reported incidents.</strong> We reconstruct events from linked public reports. The diagrams are our interpretations of those accounts. A proposed test or change reflects our judgment unless we attribute it to the provider.</p>
+<p><strong>Fictional scenarios.</strong> We invent records for practice, including the library example above. Their figures illustrate an argument and cannot establish how often an event occurs elsewhere.</p>
+<p><strong>Further reading.</strong> We credit authors for ideas that inform the guides and link to their work. Names and trademarks belong to their respective owners. ITIL® is a registered trademark of the PeopleCert group. Kepner–Tregoe is a trademark of Kepner-Tregoe, Inc.</p>
+<ul class="ac-sources">
+<li><a href="https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil4-practices-problem-management-3688" rel="noopener noreferrer">PeopleCert — ITIL 4 Practitioner: Problem Management</a> (problem management purpose, workarounds, known errors).</li>
+<li><a href="https://asq.org/quality-resources/quality-tools" rel="noopener noreferrer">ASQ — Quality Tools</a> (cause-and-effect diagrams and Pareto analysis).</li>
+<li><a href="https://kepner-tregoe.com/about/faqs/" rel="noopener noreferrer">Kepner–Tregoe — Methodology FAQ</a> (a family of structured thinking processes, not one matrix).</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/27340202/">Peerally et al. (2017). The problem with root cause analysis.</a> A critique from healthcare that examines the limits of an investigation.</li>
+</ul></section></div>
+</main>
+<footer class="pm-global-footer"><div class="pm-footer-inner"><div><a href="index.html" class="pm-footer-title" style="text-decoration:none"><span class="pm-footer-word">problem</span><span class="pm-footer-dot">.me</span></a><p>Same problems. Clearer thinking.</p></div><nav aria-label="Site information"><a href="features.html">About</a><a href="explore.html#sources">Sources</a><a href="privacy.html">Privacy</a></nav></div></footer></body></html>

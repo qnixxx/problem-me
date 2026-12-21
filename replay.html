@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cvnkzfbnLSCEIjQOCVxRzvPjUTcXAIJUEuWXt/+pDxc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'"><meta name="theme-color" content="#040c14"><meta name="color-scheme" content="dark"><meta name="description" content="Replay a fictional payment outage, test competing explanations and print a report based on your decisions."><link rel="canonical" href="https://problem.me/replay.html"><meta property="og:type" content="article"><meta property="og:title" content="Incident Replay · The 14:00 failure | problem.me"><meta property="og:description" content="Replay a fictional payment outage, test competing explanations and print a report based on your decisions."><meta property="og:url" content="https://problem.me/replay.html"><link rel="stylesheet" href="academy.css?v=2035.5"><title>Incident Replay · The 14:00 failure | problem.me</title><link rel="stylesheet" href="site-structure.css?v=2035.5">
+<link rel="stylesheet" href="studio.css?v=2035.5">
+<link rel="stylesheet" href="design.css?v=2035.8">
+<link rel="icon" href="favicon.ico?v=2035.7" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="favicon.svg?v=2035.7" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="study.css?v=1">
+<meta property="og:image" content="https://problem.me/problem-me-orbit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="problem.me — Problem management and root cause analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://problem.me/problem-me-orbit.jpg">
+<meta name="twitter:image:alt" content="problem.me — Problem management and root cause analysis">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--mint:#86ffdc;--fog:#a5bdd0;--ice:#94d9ff;--line:#223747;--hot:#ffab7b}
+body.pm-replay{margin:0;background:radial-gradient(ellipse at 24% 40%,#0b2637 0,transparent 51%),#040c14;color:#f2f8ff;font:16px/1.53 system-ui,sans-serif;min-height:100vh}
+button{color:inherit;cursor:pointer;background:none;border:0;font:inherit;transition:.2s}
+button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+button:disabled{opacity:.38;cursor:default}
+.replay-bar,.replay-notes,.row,.logo,.tabs,.tools,.metric{display:flex;align-items:center}
+.replay-bar,.replay-notes,.row{justify-content:space-between}
+.replay-bar{height:62px;border-bottom:1px solid var(--line);background:#040c14a6;padding:0 max(5%,(100vw - 1300px)/2)}
+
+.tabs{gap:26px;height:100%}.tabs button{color:var(--fog);font-size:15px;height:100%;border-bottom:2px solid transparent;padding:2px}
+.tabs [aria-pressed=true]{color:var(--mint);border-color:currentColor}
+.tools{gap:10px}.icon{width:40px;height:40px;border:1px solid #345064;border-radius:50%;display:grid;place-items:center}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+button:hover:enabled{color:var(--mint);border-color:var(--mint)}
+.replay-main,.replay-notes{width:min(90%,1300px);margin:auto}
+.stage{display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(15px,2vh,28px) 0}
+.scene{position:relative;isolation:isolate;width:100%;aspect-ratio:1.14;max-height:535px;background:radial-gradient(#87ddff29 1px,transparent 1px) center/23px 23px;mask-image:radial-gradient(ellipse,black 58%,transparent 80%)}
+canvas{position:absolute;width:100%;height:100%;inset:0}
+.metric{position:absolute;inset:0;justify-content:center;flex-direction:column;pointer-events:none}
+.micro,time,.replay-notes,.stageNo,.tag{font:500 13px/1.5 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase}
+.metric strong{font:500 clamp(54px,6.1vw,90px)/1 Arial;letter-spacing:-.07em;margin:8px 0}
+.metric strong span{font-size:.52em;letter-spacing:0;color:var(--signal);vertical-align:top;display:inline-block;margin-top:.18em}
+.metric .micro{color:#d5ecfa}.metric time{color:var(--signal)}
+.copy{padding:10px 0 10px 6%;max-width:620px;min-width:0}
+.tag{color:var(--mint);display:flex;gap:12px;align-items:center}
+.tag:before{content:'';height:1px;width:32px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font:550 clamp(2.6rem,4.6vw,4.45rem)/1.03 Arial;letter-spacing:-.063em;margin:17px 0;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--mint),var(--ice),#bbbfff);color:transparent;background-clip:text}
+p{color:#bfd1df;max-width:62ch;line-height:1.6}
+.prompt{margin:22px 0 12px;font-size:1.04rem;letter-spacing:-.02em}
+.choice{background:linear-gradient(110deg,#102334,#0a1622);display:flex;width:100%;align-items:center;gap:14px;text-align:left;border:1px solid #2e4658;border-radius:15px;padding:13px 15px;margin-top:9px;font-weight:550;line-height:1.4}
+.choice:hover{background:#102e36}.choice b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid #385464;font:500 15px monospace;color:var(--ice)}
+.choice[aria-pressed=true]{border-color:var(--mint);background:#0b302f}.choice[aria-pressed=true] b{color:#04121a;background:var(--mint)}
+.result{margin:17px 0;border-left:2px solid var(--mint);padding:3px 0 3px 16px}
+.result h3{font-size:1rem;margin-bottom:4px;color:var(--mint)}
+.primary{padding:12px 23px;background:var(--mint);color:#06151a;border-radius:26px;font-weight:650;min-height:48px}
+button.primary:hover{background:white;color:#071621}
+.timeline{border:1px solid #2a4356;background:linear-gradient(112deg,#0e202eeb,#08111e);border-radius:24px;padding:22px 30px 16px}
+.timeline .row{gap:14px}.timeline h2{font-size:18px;letter-spacing:-.03em}.timeline small{font-size:14px;color:var(--fog)}
+.stageNo{color:var(--ice)}
+.track{display:flex;justify-content:space-between;position:relative;margin:14px 0 0}
+.track:before,.progress{position:absolute;top:17px;height:2px;background:#385061;left:10%;width:80%;content:''}
+.progress{background:linear-gradient(90deg,#acafff,var(--mint));box-shadow:0 0 10px #84ffdc5a;transition:width .5s}
+.track button{position:relative;width:20%;display:grid;justify-items:center;gap:3px;font-size:14px;color:var(--fog);padding:0 3px 7px}
+.track i{display:block;width:12px;height:12px;margin:12px 0;border:2px solid #5b7788;border-radius:100%;background:#102232}
+.track [aria-current] i,.track .past i{border-color:var(--mint);background:var(--mint)}
+.track [aria-current] i{box-shadow:0 0 0 6px #84ffdc21,0 0 20px #84ffdc}
+.track [aria-current]{color:var(--mint)}.track time{font-size:15px;letter-spacing:0}.track span{white-space:nowrap}
+.replay-notes{padding:21px 0 28px;color:var(--fog);font-size:12px;gap:14px;letter-spacing:.05em}
+#report{max-width:850px;margin:42px auto;padding-bottom:24px}
+#report section{padding:22px 0;border-top:1px solid var(--line)}#report h2{font-size:21px;margin:5px 0 8px;letter-spacing:-.04em}#report time{color:var(--mint)}#report>p{margin:20px 0 30px}
+#report .row{flex-wrap:wrap;gap:16px}
+#report .note{color:var(--ice);margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.replay-bar{height:60px}.tabs{gap:14px}.tabs button{font-size:14px}
+.tools{gap:6px}.icon{width:36px;height:36px}
+.stage{grid-template-columns:1fr;padding:0 0 28px}
+.scene{max-width:510px;margin:auto;height:clamp(275px,77vw,420px);aspect-ratio:auto}
+.copy{max-width:640px;margin:auto;padding:0;width:100%}.metric .micro,.metric time{font-size:11px}.metric strong{font-size:clamp(42px,12vw,65px)}
+.timeline{padding:18px 10px 10px}.timeline .row{padding-inline:8px}.timeline small{display:none}.track span{font-size:12px}.track time{font-size:13px}
+h1{margin:12px 0;font-size:clamp(36px,8vw,52px)}.replay-notes{font-size:11px;flex-wrap:wrap}
+}
+@media(max-width:510px){.replay-bar{flex-wrap:wrap;height:auto;padding-top:12px}.tabs{order:3;justify-content:center;width:100%;height:44px;gap:35px}.track span{font-size:11px}.micro,.tag,.stageNo{font-size:12px}.choice{padding:12px}.timeline h2{font-size:16px}}
+@media(max-width:365px){.track span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.replay-bar,.tools,.replay-notes,#report button,.stage,.timeline{display:none!important}body,#report p,#report time,#report .note,h1 em{color:black;background:none}}
+.edit{padding:10px 0;color:var(--mint);text-decoration:underline;text-underline-offset:5px}#headline:focus{outline:none}
+body.pm-replay main h1{font:550 clamp(2.45rem,4.35vw,4.35rem)/1.04 Arial,sans-serif!important;letter-spacing:-.06em!important;text-transform:none!important;margin:15px 0}
+body.pm-replay .replay-bar{padding:0 0 0 1px;background:none}
+body.pm-replay .replay-notes{width:100%;margin-bottom:20px}
+body.pm-replay .replay-notes a,body.pm-replay noscript a{color:var(--mint)}
+body.pm-replay .tabs{order:initial;width:auto;gap:18px}
+body.pm-replay button{font-family:system-ui,sans-serif;text-transform:none;letter-spacing:normal}
+body.pm-replay .choice{white-space:normal}
+body.pm-replay .replay-main{padding:0;margin-inline:auto;max-width:1180px}
+body.pm-replay .pm-breadcrumbs{display:none}
+body.pm-replay .track button{min-width:0}
+body.pm-replay .scene{min-width:0}
+body.pm-replay .ac-skip:focus{z-index:100}
+@media(max-width:530px){body.pm-replay .tabs{gap:12px}body.pm-replay .tabs button{font-size:13px}body.pm-replay .replay-bar{min-height:56px}body.pm-replay .stage{display:flex;flex-direction:column}body.pm-replay .scene{height:clamp(225px,65vw,330px)}body.pm-replay .metric strong{font-size:10vw}body.pm-replay .metric .micro{font-size:10px}body.pm-replay main h1{font-size:2.05rem!important}}
+@media print{body.pm-replay :is(header,footer,.pm-breadcrumbs,.replay-bar,#lab,.ac-skip){display:none!important}body.pm-replay,body.pm-replay main h1,body.pm-replay #report *{color:black!important;background:white!important}#report section{break-inside:avoid}body.pm-replay #report{margin:0}body.pm-replay main h1{font-size:24pt!important}}
+</style></head><body class="pm-replay"><a class="ac-skip" href="#main-content">Skip to content</a><header class="pm-global-header"><div class="pm-global-inner"><a class="pm-global-brand" href="index.html" aria-label="problem.me — Home">problem<em>.me</em></a><nav class="pm-global-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="techniques.html">Methods</a><a href="practice.html" aria-current="page">Practice</a></nav></div></header><nav class="pm-breadcrumbs" aria-label="Breadcrumb"><div class="pm-crumbs-inner"><a href="index.html">Home</a><span class="pm-crumb-sep" aria-hidden="true">/</span><a href="practice.html">Practice</a><span aria-hidden="true"> / </span><span aria-current="location">Incident replay</span></div></nav><main id="main-content" class="replay-main"><div class="replay-bar"><nav class="tabs"><button id="replay" aria-pressed="true">Incident replay</button><button id="review" aria-pressed="false">Your report</button></nav>
+<div class="tools"><button id="pause" class="icon" aria-label="Pause motion" title="Pause motion"></button><button id="reset" class="icon" aria-label="Restart investigation" title="Restart investigation"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div></div>
+<noscript><p>Incident Replay uses JavaScript to compare your choices. <a href="professional-cases.html#payments">Read the case without JavaScript</a>.</p></noscript><div id="lab">
+<div class="stage"><div class="scene"><canvas aria-hidden="true"></canvas><div class="metric"><time id="clock"></time><strong id="rate"></strong><div class="micro">Failed payments</div></div></div>
+<article class="copy" aria-live="polite"><div class="tag">Incident replay · Fictional case</div><h1 id="headline">The 14:00 failure</h1><p id="lead"></p><h2 class="prompt" id="question"></h2><div id="options"></div><div id="feedback"></div></article></div>
+<section class="timeline" aria-label="Incident timeline"><div class="row"><h2>Payment authorisations</h2><small>Select a moment to inspect the evidence</small><div class="stageNo" id="stageNo"></div></div><div class="track" id="track"></div></section>
+</div><article id="report" hidden></article>
+<div class="replay-notes"><span>Simulation · No actual payment data</span><span>Baseline &nbsp; 0.2% &nbsp; / &nbsp; All times UTC</span><a href="professional-cases.html#payments">Read the payment case</a></div></main>
+<footer class="pm-global-footer"><div class="pm-footer-inner"><div><a href="index.html" class="pm-footer-title" style="text-decoration:none"><span class="pm-footer-word">problem</span><span class="pm-footer-dot">.me</span></a><p>Same problems. Clearer thinking.</p></div><nav aria-label="Site information"><a href="features.html">About</a><a href="explore.html#sources">Sources</a><a href="privacy.html">Privacy</a></nav></div></footer><script>
+const $=id=>document.getElementById(id)
+const events=[
+['13:55','Baseline','0.2','Before the <em>spike.</em>','Two of every 1,000 payment attempts normally fail. It’s a weekday afternoon. Traffic is steady, the database is responsive and a reporting job is due to start in five minutes.','What would make a fair comparison?',[
+['The same period on previous weekdays','A useful baseline','The past three weekdays show an eight-minute spike at 14:00. The same period on Sunday, when reporting is idle, looks quiet.'],
+['The total failures this month','A missing denominator','Monthly totals combine busy and quiet hours. Compare failures per 1,000 attempts in matching time windows to see the recurring spike.']]],
+['14:00','Spike','8.0','The <em>14:00</em> failure.','Payment failures jump from 0.2% to 8% in one minute. Traffic is steady. A reporting job just started. Customers are retrying their purchases.','What would you inspect first?',[
+['Compare database waits with payment failures','29 sessions are blocked','The waiting payments all need a table held by the reporting job. That links the timing to a mechanism. We still need a test.'],
+['Check the payment provider’s response times','The provider looks healthy','Requests that reach the provider complete normally. Trace the missing requests back through the service. They stall before leaving the database.']]],
+['14:03','Trace','7.6','Follow the <em>wait.</em>','The reporting process holds a lock on a table used by checkout. Payment requests queue behind it. Other services using the same provider are unaffected.','Which test would separate the explanations?',[
+['Pause the report and watch the queue','One change at a time','The operator pauses the report under the incident plan. The lock clears, the queue drains and the provider sees normal traffic again.'],
+['Restart checkout and pause the report together','Recovery with an open question','Both changes finish together. The queue drains, but the result cannot tell us which change mattered. A separate replay will be needed.']]],
+['14:08','Recovery','0.3','Service <em>returns.</em>','Three of the last 1,000 payments failed. The queue is empty. The reporting team still needs its daily export, and the same job is scheduled for tomorrow.','How should the team test a lasting fix?',[
+['Replay the workload with and without the lock','A controlled comparison','In a test environment, the original job reproduces the delay. A read-only replica lets reporting finish without locking checkout. The team rolls out that change.'],
+['Move the job to a quieter hour','The risk moves with the job','A trial at 03:00 delays fewer payments, but the same lock appears. The team keeps the schedule change as temporary protection and opens a follow-up.']]],
+['14:15','Review','0.2','Is it <em>resolved?</em>','The failure rate is back at its usual level. The next scheduled export has yet to run. The incident lead asks what the team can responsibly say.','Choose the closing statement.',[
+['Service restored. Verify the next five exports.','A measurable follow-up','Compare failure rates with matching weekdays, track blocked sessions and check that all exports finish. Reopen if the spike returns.'],
+['The current failure rate proves the fix worked.','The trigger is absent','The job is idle. A quiet interval cannot tell us how the next export will behave. Keep the investigation open until comparable runs are observed.']]]
+]
+let pos=0,answers={},paused=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0;
+function render(){
+ const [when,label,value,title,lead,q,opts]=events[pos],a=answers[pos]
+ $('clock').textContent=when+' UTC';$('rate').innerHTML=value+'<span>%</span>'
+ document.body.style.setProperty('--signal',+value>1?'var(--hot)':'var(--mint)')
+ $('headline').innerHTML=title;$('lead').textContent=pos===2&&answers[1]===1?'The provider’s normal response times shift attention upstream. A trace shows checkout requests waiting for a table locked by the reporting job.':pos===3&&answers[2]===1?'The queue cleared after two simultaneous changes. Three of the last 1,000 payments failed. We still need to isolate the effect of the report.':pos===4&&answers[3]===1?'The job now runs at 03:00. A test still showed lock contention. The next overnight run will tell us how much customer impact remains.':lead;$('question').textContent=q
+ $('options').innerHTML=opts.map(([text],i)=>'<button class="choice" aria-pressed="'+(a===i)+'"><b>'+['A','B'][i]+'</b>'+text+'</button>').join('')
+ ;[...$('options').children].forEach((b,i)=>b.onclick=()=>{answers[pos]=i;render();$('options').children[i].focus({preventScroll:true});$('feedback').scrollIntoView({block:'nearest'})})
+ $('feedback').innerHTML=a===undefined?'':'<div class="result"><h3>'+opts[a][1]+'</h3><p>'+opts[a][2]+'</p></div><button class="primary" id="next">'+(pos===4?'Read your report':'Continue to '+events[pos+1][0])+'</button>'
+ if($('next'))$('next').onclick=()=>pos===4?show(true):go(pos+1)
+ $('stageNo').textContent=Object.keys(answers).length+' / 5 reviewed'
+ $('track').innerHTML='<div class="progress" style="width:'+pos*20+'%"></div>'+events.map(([time,name],i)=>'<button '+(i===pos?'aria-current="step"':'')+' class="'+(i<pos?'past':'')+'"><i></i><time>'+time+'</time><span>'+name+'</span></button>').join('')
+ $('track').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(i))
+ paint()
+}
+function go(i){pos=i;show(false);render();$('headline').tabIndex=-1;$('headline').focus({preventScroll:true})}
+function show(isReport){
+ $('lab').hidden=isReport;$('report').hidden=!isReport;$('replay').setAttribute('aria-pressed',!isReport);$('review').setAttribute('aria-pressed',isReport)
+ window.scrollTo({top:0,behavior:"instant"})
+ $('pause').disabled=isReport;if(!isReport){resize();return}
+ let tested=answers[3]===0
+ $('report').innerHTML='<div class="tag">Fictional case · Payment authorisations</div><h1>Your <em>incident report</em></h1><p>'+Object.keys(answers).length+' of 5 decisions reviewed. '+(tested?'A controlled replay supports lock contention as the cause. The replica still needs verification under normal traffic.':(answers[2]===undefined?'The reporting job is a hypothesis. Compare its timing with database waits and check other explanations.':'The reporting job is the leading explanation. Test its effect in isolation before closing the investigation.'))+'</p>'+events.map(([time,label,,,lead,,opts],i)=>'<section><time>'+time+' UTC</time><h2>'+label+'</h2>'+(answers[i]===undefined?'<p>Decision pending.</p>':'<p>'+opts[answers[i]][0]+'</p><p class="note">'+opts[answers[i]][2]+'</p>')+'<button class="edit" data-step="'+i+'">'+(answers[i]===undefined?'Investigate':'Revisit decision')+'</button></section>').join('')+'<section><h2>Verification plan</h2><p>Review the next five weekday exports. Compare failures per 1,000 attempts with the 0.2% baseline, record blocked sessions and confirm each export finishes. Reopen the investigation if the spike returns.</p></section><div class="row"><button class="primary" id="print">Print report</button><button id="again">Review from baseline</button></div>'
+ $('report').querySelectorAll('.edit').forEach(b=>b.onclick=()=>go(+b.dataset.step));$('print').onclick=()=>window.print();$('again').onclick=()=>go(0)
+}
+$('review').onclick=()=>show(true);$('replay').onclick=()=>show(false);$('reset').onclick=()=>{answers={};go(0)}
+
+
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),tau=Math.PI*2
+let r=0
+function resize(){
+ if($('lab').hidden)return
+ const d=Math.min(devicePixelRatio,2)
+ cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d
+ r=Math.min(cv.width,cv.height)/2
+ paint()
+}
+function paint(){
+ if(!ctx||!r||$('lab').hidden)return
+ const c=ctx,heat=+events[pos][2]/8
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height)
+ c.translate(cv.width/2,cv.height/2);c.scale(r/300,r/300)
+ let glow=c.createRadialGradient(0,0,106,0,0,298)
+ glow.addColorStop(0,'#06131fed');glow.addColorStop(.4,'#12485c6b');glow.addColorStop(1,'#0d385500')
+ c.fillStyle=glow;c.fillRect(-300,-300,600,600)
+ function ring(radius,start,end,color,width=1){c.beginPath();c.arc(0,0,radius,start,end);c.lineWidth=width;c.strokeStyle=color;c.stroke()}
+ ring(267,0,tau,'#56869a77');ring(128,0,tau,'#92dfff59');ring(118,0,tau,'#9bdbff22')
+ for(let j=0;j<120;j++){let v=j*tau/120;c.save();c.rotate(v);c.fillStyle=j%10?'#6da4b791':'#b0eaff';c.fillRect(273,0,j%10?3:10,1);c.restore()}
+ c.save();c.rotate(t*.08)
+ ring(267,-1.34,-.6,'#81ffdf',2);ring(267,2,2.4,'#aca8ff',2)
+ for(let a of [-.6,2]){c.beginPath();c.arc(267*Math.cos(a),267*Math.sin(a),4,0,tau);c.fillStyle='#ddfffd';c.shadowColor='#69ffde';c.shadowBlur=14;c.fill()}
+ c.restore()
+ const grad=c.createLinearGradient(-230,140,170,-165)
+ grad.addColorStop(0,'#a7a4ff');grad.addColorStop(.37,'#63dcfe');grad.addColorStop(.68,'#60ffd1');grad.addColorStop(1,heat>.5?'#ff9b67':'#bdedff')
+ c.globalCompositeOperation='lighter';c.strokeStyle=grad;c.lineWidth=.85
+ for(let j=0;j<72;j++){
+   let f=j/72*tau
+   c.beginPath()
+   for(let i=0;i<=300;i++){
+    let a=i/300*tau,twist=3*a+f+t*.42
+    let dist=190+29*Math.sin(twist)+17*Math.sin(5*a-f+t*.18)+heat*12*Math.sin(9*a+2*f-t*.66)
+    let angle=a+.09*Math.sin(f+2*a+t*.35)
+    let x=dist*Math.cos(angle),y=dist*Math.sin(angle)
+    if(i===0)c.moveTo(x,y);else c.lineTo(x,y)
+   }
+   c.globalAlpha=.19+.18*Math.pow(Math.sin(f+t*.23),4);c.stroke()
+ }
+ c.globalAlpha=1;c.globalCompositeOperation='source-over'
+ c.setLineDash([2,5]);ring(249,0,tau,'#88e9ff77');c.setLineDash([])
+ let size=+events[pos][2]
+ ring(128,-Math.PI/2,-Math.PI/2+tau*size/100,heat>.5?'#ffae79':'#80ffdb',3)
+}
+function tick(now){if(!paused&&!document.hidden&&!$('lab').hidden&&now-last>32){t+=Math.min(.06,(now-last)/1000);last=now;paint()}requestAnimationFrame(tick)}
+function motion(){
+ let title=paused?'Play motion':'Pause motion';$('pause').title=title;$('pause').setAttribute('aria-label',title)
+ $('pause').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(paused?'M7 4L20 12 7 20Z':'M8 5V19M16 5V19')+'"/></svg>'
+}
+$('pause').onclick=()=>{paused=!paused;motion()};motion()
+if('ResizeObserver' in window)new ResizeObserver(resize).observe(cv);else window.addEventListener('resize',resize);render();resize();requestAnimationFrame(tick)
+</script></body></html>

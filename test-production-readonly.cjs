@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{
  if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
  fs.readFile(file,(err,bytes)=>{res.writeHead(err?404:200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(err?'Missing':bytes);});
 });
-const routes=['index.html','techniques.html','5-whys.html','fishbone.html','pareto.html','comparison.html',
+const routes=['index.html','replay.html','techniques.html','5-whys.html','fishbone.html','pareto.html','comparison.html',
 'articles/5-whys.html','articles/fishbone.html','articles/pareto.html','articles/comparison.html',
 'privacy.html','features.html',
 'explore.html','foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html',
@@ -90,7 +90,7 @@ async function checkArt(page,selector,signals){
     assert.equal(await page.locator('.pm-global-footer').count(),1,route+' one compact footer');
     assert.equal(await page.locator('.pm-global-footer a[href$="explore.html#sources"]').count(),1,route+' sources link');
     await checkBrands(page,route,false);
-    if(!['index.html','techniques.html','glossary.html'].includes(route)){
+    if(!['index.html','replay.html','techniques.html','glossary.html'].includes(route)){
       const map=page.locator('main .reading-map');
       assert(await map.isVisible(),route+' reading map');
       assert(await map.locator('a').evaluateAll(as=>as.length>=3&&as.every(a=>
@@ -101,7 +101,34 @@ async function checkArt(page,selector,signals){
       assert.equal(await page.locator('.pm-breadcrumbs [aria-current="location"]').count(),1,route+' current breadcrumb location');
     }
 
+    if(route==='replay.html'){
+      assert.equal(await page.locator('input,textarea,form,select,[contenteditable],script[src]').count(),0);
+      assert.equal(await page.locator('#track button').count(),5);
+      assert.equal(await page.locator('#pause').getAttribute('aria-label'),'Play motion');
+      for(let i=0;i<5;i++){
+        assert.equal(await page.locator('#track button').nth(i).getAttribute('aria-current'),'step');
+        for(const choice of [1,0]){
+          await page.locator('.choice').nth(choice).click();
+          assert(await page.locator('.result').isVisible());
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'decision fits viewport');
+        }
+        await page.locator('#next').click();
+      }
+      assert(await page.locator('#report').isVisible());
+      assert((await page.locator('#report').innerText()).includes('5 of 5'));
+      assert(await page.locator('#print').isVisible());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'report fits viewport');
+      await page.locator('#report .edit').first().click();
+      await page.locator('#track button').nth(1).click();
+      assert.equal(await page.locator('#rate').textContent(),'8.0%');
+      await page.locator('#reset').click();
+      assert.equal(await page.locator('#stageNo').textContent(),'0 / 5 reviewed');
+      await page.locator('.choice').first().click();
+      await page.reload();
+      assert.equal(await page.locator('#stageNo').textContent(),'0 / 5 reviewed');
+    }else{
     assert.equal(await page.locator('input,textarea,form,select,button,script,[contenteditable]').count(),0,route+' user input, button or script');
+    }
     assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0,route+' browser persistence');
     assert.equal(await page.locator('html.investigation-embedded, .site-drawer, .workspace-shell, .pm-reasoning').count(),0,route+' retired interactive UI');
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);

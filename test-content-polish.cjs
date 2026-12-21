@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
 const root=__dirname;
-const pages=[
+const pages=['replay.html',
 'index.html','techniques.html',
 '5-whys.html','fishbone.html','pareto.html','comparison.html',
 'articles/5-whys.html','articles/fishbone.html','articles/pareto.html','articles/comparison.html',
@@ -44,8 +44,18 @@ for(const p of pages){
  assert(!pattern.test(head),p+' should be indexable');
  assert(!/\bv(?:0|2)\.\d+(?:\.\d+)?\b/i.test(html),p+' must not mention a superseded version');
  assert(head.includes('https://problem.me/'+(p==='index.html'?'':p)),p+' canonical or social URL');
- assert(!/<(?:input|textarea|select|form|button|script)\b/i.test(html),p+' is static with no controls or scripts');
- assert(head.includes("script-src 'none'") && head.includes("connect-src 'none'"),p+' script and outbound requests forbidden');
+ assert(!/<(?:input|textarea|select|form)\b/i.test(html),p+' no editable input');
+ assert(head.includes("connect-src 'none'"),p+' outbound requests forbidden');
+ if(p==='replay.html'){
+   const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+   assert.equal(scripts.length,1);
+   const js=scripts[0][1];
+   const digest=require('node:crypto').createHash('sha256').update(js).digest('base64');
+   assert(head.includes("script-src 'sha256-"+digest+"';"),'only approved replay script');
+   assert(!/localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(js),'replay stays in memory');
+ }else{
+   assert(!/<(?:button|script)\b/i.test(html)&&head.includes("script-src 'none'"),p+' script-free reading page');
+ }
  const prefix=p.startsWith('articles/')?'../':'';
  for(const name of ['site-structure.css','studio.css','design.css'])checkSheet(head,p,name);
  assert(!/capybara|capy-status|pm-boot-intro|pm-footer-cursor/i.test(html),p+' no retired branding');
@@ -199,4 +209,4 @@ for(let k=0;k<8;k++){
  if(satisfied)solutions++;
 }
 assert.equal(solutions,4,'published logic puzzle checked independently');
-console.log('PASS v1.0 Studio Edition: 23 educational pages, illustrated method covers, unified design and no visitor inputs.');
+console.log('PASS v1.0 Studio Edition: 24 educational pages, illustrated method covers, unified design and no visitor inputs.');

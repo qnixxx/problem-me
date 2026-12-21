@@ -1,10 +1,10 @@
 """Validate and package the problem.me v1.0 educational website.
-All published pages are static and use no visitor-input controls or application scripts.
+Only the incident replay runs a pinned inline script. No pages accept editable input.
 """
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
-import json, hashlib, re, sys, zipfile
+import base64, json, hashlib, re, sys, zipfile
 ROOT=Path(__file__).resolve().parent
 VERSION='1.0'
 class Page(HTMLParser):
@@ -31,12 +31,18 @@ for p in files:
     source=p.read_text(encoding='utf-8')
     page=Page(p.relative_to(ROOT));page.feed(source);pages[p]=page
     assert not page.inputs,f'{p}: unexpected visitor input {page.inputs}'
-    assert '<button' not in source.lower(), f'{p}: buttons are disallowed in the published learning pages'
-    assert "script-src 'none'" in source and "connect-src 'none'" in source, f'{p}: script-free CSP missing'
-    assert not page.scripts,f'{p}: scripts are disallowed'
+    assert "connect-src 'none'" in source, f'{p}: outbound connections blocked'
+    if p == ROOT/'replay.html':
+        assert page.scripts == [None], 'Replay requires one inline script'
+        code=source.split('<script>')[1].split('</script>')[0]
+        digest=base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
+        assert f"script-src 'sha256-{digest}';" in source, 'Replay script must match its CSP'
+    else:
+        assert '<button' not in source.lower() and not page.scripts, f'{p}: no buttons or scripts on reading pages'
+        assert "script-src 'none'" in source, f'{p}: missing script restriction'
 assert (ROOT/'index.html').read_text().find('name="application-version" content="'+VERSION+'"')>=0
 assert not list(ROOT.glob('*.js')), 'Application JavaScript must not be published'
-PUBLIC_PAGES={'index.html','techniques.html','5-whys.html','fishbone.html','pareto.html','comparison.html',
+PUBLIC_PAGES={'index.html','replay.html','techniques.html','5-whys.html','fishbone.html','pareto.html','comparison.html',
  'explore.html','foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html',
  'evidence-lab.html','lab-signin.html','lab-warehouse.html','lab-migration.html','special-investigation-3sat.html',
  'features.html','privacy.html','404.html','academy.html','kepner-tregoe.html'}

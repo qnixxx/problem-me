@@ -90,6 +90,12 @@ async function checkArt(page,selector,signals){
     assert.equal(await page.locator('.pm-global-footer').count(),1,route+' one compact footer');
     assert.equal(await page.locator('.pm-global-footer a[href$="explore.html#sources"]').count(),1,route+' sources link');
     await checkBrands(page,route,false);
+    if(!['index.html','techniques.html','glossary.html'].includes(route)){
+      const map=page.locator('main .reading-map');
+      assert(await map.isVisible(),route+' reading map');
+      assert(await map.locator('a').evaluateAll(as=>as.length>=3&&as.every(a=>
+        document.getElementById(a.hash.slice(1))&&a.getBoundingClientRect().height>=44)),route+' usable shortcuts');
+    }
     if(route!=='index.html'){
       assert.equal(await page.locator('.pm-breadcrumbs').count(),1,route+' breadcrumbs');
       assert.equal(await page.locator('.pm-breadcrumbs [aria-current="location"]').count(),1,route+' current breadcrumb location');
@@ -160,7 +166,25 @@ async function checkArt(page,selector,signals){
    assert.equal(await page.locator('#techniques .tech pre').count(),0,'homepage art is not crowded by redundant ASCII diagrams');
    assert(await page.locator('img.field').evaluate(img=>img.complete&&img.naturalWidth>0),'orbital hero loads');
    await checkArt(page,'#techniques img.pm-featured-art',[0,1,2,3]);
+   const pins=page.locator('.orbit-map a');
+   assert.equal(await pins.count(),3,'three orbital destinations');
+   assert(await pins.evaluateAll(as=>as.every(a=>{
+     const b=a.getBoundingClientRect();
+     return b.left>=0&&b.right<=innerWidth+1&&b.height>=44;
+   })),'orbital links fit the viewport');
+   const reveal=page.locator('#quick-case summary');
+   await reveal.click();
+   assert.deepEqual(await page.locator('#quick-case details .reading b').allTextContents(),['1%','2%']);
+   assert(await page.locator('#quick-case details a').isVisible(),'revealed investigation link');
+   await reveal.click();
+   assert(!await page.locator('#quick-case details a').isVisible(),'close reveal');
    await page.goto(base+'/techniques.html');
+   const questions=page.locator('.picker details');
+   assert.equal(await questions.count(),4);
+   for(const question of await questions.all()){
+     await question.locator('summary').click();
+     assert.equal(await question.locator('a:visible').count(),2,'method and worked example');
+   }
    assert.equal(await page.locator('.tech-card').count(),4,'library cases');
    assert.equal(await page.locator('.tech-card .visual img').count(),4,'method library has four matching illustrated covers');
    assert.equal(await page.locator('.tech-card .visual pre').count(),0,'no ASCII diagram beneath illustrated covers');
@@ -203,6 +227,9 @@ async function checkArt(page,selector,signals){
    assert(await page.locator('table.sat-table').isVisible(),'truth table becomes visible');
    assert.equal(await page.locator('input,textarea,form,select,button,script').count(),0,'3-SAT lesson contains no user input or scripts');
    await page.goto(base+'/glossary.html');
+   assert.equal(await page.locator('.term-list a').count(),22,'glossary links');
+   await page.locator('.term-list a[href="#term-baseline"]').click();
+   assert(await page.locator('.ac-term:target').isVisible(),'glossary term selected');
    assert.equal(await page.locator('.ac-term').count(),22,'Explore glossary');
    await page.goto(base+'/index.html');
    assert.equal(await page.locator('#start a[href="explore.html"]').count(),1,'Explore homepage discovery');

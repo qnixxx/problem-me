@@ -726,7 +726,7 @@
 <link rel="stylesheet" href="typography.css?v=2035.5"><link rel="stylesheet" href="brand.css?v=2035.5"><link rel="stylesheet" href="readonly.css?v=2035.5">
 <link rel="stylesheet" href="site-structure.css?v=2035.5">
 <link rel="stylesheet" href="studio.css?v=2035.5">
-<link rel="stylesheet" href="design.css?v=2035.6">
+<link rel="stylesheet" href="design.css?v=2035.8">
 <link rel="icon" href="favicon.ico?v=2035.7" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="favicon.svg?v=2035.7" type="image/svg+xml" sizes="any">
 <meta property="og:image" content="https://problem.me/problem-me-orbit.jpg">
@@ -748,13 +748,26 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
           <div>
-            <div class="eyebrow">Independent field notes</div><h1 id="hero-title">What went wrong?<span>What would help?</span></h1><p class="lede">A payment fails twice. A warehouse ships the wrong part. A service goes offline. Explore how to trace a problem, weigh the evidence and check whether a fix lasts.</p><div class="launch"><a href="explore.html">Explore problems →</a><a href="techniques.html">Browse methods →</a></div>
+            <div class="eyebrow">Problem solving / Field notes</div><h1 id="hero-title">What went wrong?<span>What would help?</span></h1><p class="lede">Trace real outages, test competing explanations and decide what would count as a lasting fix.</p><div class="launch"><a href="#quick-case">Try a 30-second case ↓</a><a href="explore.html">Explore questions →</a></div>
 </div>
-          <img class="field" src="field.svg?v=4" width="640" height="560" alt="">
+          <nav class="orbit-map" aria-label="Explore the collection"><img class="field" src="field.svg?v=4" width="640" height="560" alt="">
+<a href="#techniques">Outages</a><a href="techniques.html#field-guides">Field guides</a><a href="evidence-lab.html#cases">Evidence Lab</a></nav>
 </div>
       </section>
-      <section class="pm-home-orientation" id="start" aria-labelledby="start-title"><div class="wrap">
-        <h2 id="start-title">What are you trying to find out?</h2>
+      <section class="wrap quick" id="quick-case" aria-labelledby="quick-title">
+<div><div class="micro">30-second case · Fictional warehouse</div><h2 id="quick-title">Which shift has the higher error rate?</h2>
+<p>A supervisor sees 30 scanning errors on the day shift and 18 at night. Is that enough to decide where to investigate first?</p></div>
+<div class="shift"><div class="micro">Scanning errors / Count</div>
+<div class="reading"><span>Day</span><i style="--value:100%"></i><b>30</b></div>
+<div class="reading"><span>Night</span><i style="--value:60%"></i><b>18</b></div>
+<details><summary><span class="reveal">Reveal the workload</span><span class="hide-rate">Hide the workload</span></summary>
+<div class="micro">Errors / 100 scans</div>
+<div class="reading"><span>Day</span><i style="--value:50%"></i><b>1%</b></div>
+<div class="reading"><span>Night</span><i style="--value:100%"></i><b>2%</b></div>
+<p>Day staff made 3,000 scans and night staff made 900. The night shift had twice the error rate. Before attributing the difference to staff, compare the devices and orders each shift handled.</p>
+<a href="lab-warehouse.html#brief">Investigate another warehouse case →</a></details></div></section>
+<section class="pm-home-orientation" id="start" aria-labelledby="start-title"><div class="wrap">
+        <h2 id="start-title">Choose your next question</h2>
         <div class="pm-journey">
           <a class="pm-journey-card" href="explore.html"><span class="pm-journey-step">01 / EXPLORE</span><strong>Why does it keep happening?</strong><span class="pm-journey-desc">Separate the immediate disruption from the conditions that allow it to recur.</span><span class="pm-journey-go">Find a starting point →</span></a>
           <a class="pm-journey-card" href="techniques.html"><span class="pm-journey-step">02 / METHODS</span><strong>What should we test first?</strong><span class="pm-journey-desc">Follow a chain of events, map possible causes, rank the impact or compare two situations.</span><span class="pm-journey-go">Browse methods →</span></a>
@@ -770,18 +783,18 @@
               
               <h2 id="techniques-title">Major service outages</h2>
 </div>
-            <p>Study three outages through four analytical methods. Compare the public incident reports with the evidence behind each conclusion.</p>
+            <p>Read the incident first or go straight to the method. Two views of Azure Storage show how the same evidence answers different questions.</p>
 </div>
 
           <div class="tech-grid">
             <article class="tech">
               <img class="pm-featured-art" src="signal-0.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async">
-              <h3>5 Whys</h3>
+              <h3>Azure Storage · 5 Whys</h3>
               <p>Follow Microsoft’s Azure Storage investigation to the point where the evidence runs out.</p>
               <div class="tech-meta">
                 <span class="badge">CAUSAL CHAIN</span>
                 <div class="tech-actions">
-                  <a class="tech-primary" href="5-whys.html">Explore case #001 <span aria-hidden="true">→</span></a>
+                  <a class="tech-primary" href="5-whys.html#story">Read the story <span aria-hidden="true">→</span></a>
                   <a class="tech-guide" href="articles/5-whys.html">Read field guide <span aria-hidden="true">→</span></a>
 </div>
 </div>
@@ -789,12 +802,12 @@
 
             <article class="tech">
               <img class="pm-featured-art" src="signal-1.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async">
-              <h3>Ishikawa / Fishbone</h3>
+              <h3>Cloudflare · Fishbone</h3>
               <p>Map how a database change propagated through Cloudflare’s traffic infrastructure.</p>
               <div class="tech-meta">
                 <span class="badge">CONTRIBUTING FACTORS</span>
                 <div class="tech-actions">
-                  <a class="tech-primary" href="fishbone.html">Explore case #002 <span aria-hidden="true">→</span></a>
+                  <a class="tech-primary" href="fishbone.html#story">Read the story <span aria-hidden="true">→</span></a>
                   <a class="tech-guide" href="articles/fishbone.html">Read field guide <span aria-hidden="true">→</span></a>
 </div>
 </div>
@@ -802,12 +815,12 @@
 
             <article class="tech">
               <img class="pm-featured-art" src="signal-2.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async">
-              <h3>Pareto Analysis</h3>
+              <h3>Azure recovery · Pareto</h3>
               <p>Rank six intervals in the Azure Storage recovery and examine what elapsed time misses.</p>
               <div class="tech-meta">
                 <span class="badge">RECOVERY TIME</span>
                 <div class="tech-actions">
-                  <a class="tech-primary" href="pareto.html">Explore case #003 <span aria-hidden="true">→</span></a>
+                  <a class="tech-primary" href="pareto.html#story">Read the story <span aria-hidden="true">→</span></a>
                   <a class="tech-guide" href="articles/pareto.html">Read field guide <span aria-hidden="true">→</span></a>
 </div>
 </div>
@@ -815,12 +828,12 @@
 
             <article class="tech">
               <img class="pm-featured-art" src="signal-3.svg?v=4" width="360" height="240" alt="" loading="lazy" decoding="async">
-              <h3>Comparison</h3>
+              <h3>Azure gateways · Comparison</h3>
               <p>Compare management errors and connectivity loss during an Azure gateway update.</p>
               <div class="tech-meta">
                 <span class="badge">UNEQUAL IMPACT</span>
                 <div class="tech-actions">
-                  <a class="tech-primary" href="comparison.html">Explore case #004 <span aria-hidden="true">→</span></a>
+                  <a class="tech-primary" href="comparison.html#story">Read the story <span aria-hidden="true">→</span></a>
                   <a class="tech-guide" href="articles/comparison.html">Read field guide <span aria-hidden="true">→</span></a>
 </div>
 </div>

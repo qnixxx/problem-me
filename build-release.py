@@ -42,7 +42,7 @@ for p in files:
         assert "script-src 'none'" in source, f'{p}: missing script restriction'
 assert (ROOT/'index.html').read_text().find('name="application-version" content="'+VERSION+'"')>=0
 assert not list(ROOT.glob('*.js')), 'Application JavaScript must not be published'
-PUBLIC_PAGES={'index.html','replay.html','techniques.html','5-whys.html','fishbone.html','pareto.html','comparison.html',
+PUBLIC_PAGES={'index.html','problem.html','replay.html','techniques.html','5-whys.html','fishbone.html','pareto.html','comparison.html',
  'explore.html','foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html',
  'evidence-lab.html','lab-signin.html','lab-warehouse.html','lab-migration.html','special-investigation-3sat.html',
  'features.html','privacy.html','404.html','academy.html','kepner-tregoe.html'}

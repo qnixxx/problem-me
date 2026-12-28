@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
 const root=__dirname;
-const pages=['replay.html',
+const pages=['replay.html','problem.html',
 'index.html','techniques.html',
 '5-whys.html','fishbone.html','pareto.html','comparison.html',
 'articles/5-whys.html','articles/fishbone.html','articles/pareto.html','articles/comparison.html',
@@ -209,4 +209,9 @@ for(let k=0;k<8;k++){
  if(satisfied)solutions++;
 }
 assert.equal(solutions,4,'published logic puzzle checked independently');
-console.log('PASS v1.0 Studio Edition: 24 educational pages, illustrated method covers, unified design and no visitor inputs.');
+const record=fs.readFileSync(path.join(root,'problem.html'),'utf8');
+for(const id of ['scope','contain','test','change','verify']){
+ assert(home.includes('href="problem.html#'+id+'"')&&record.includes('id="'+id+'"'),'reachable problem stage '+id);
+}
+assert(record.includes('id="worksheet"')&&record.includes('id="review"'),'review and reusable record');
+console.log('PASS v1.0 Studio Edition: 25 educational pages, illustrated method covers, unified design and no visitor inputs.');

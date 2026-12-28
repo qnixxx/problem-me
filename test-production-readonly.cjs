@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{
  if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
  fs.readFile(file,(err,bytes)=>{res.writeHead(err?404:200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(err?'Missing':bytes);});
 });
-const routes=['index.html','replay.html','techniques.html','5-whys.html','fishbone.html','pareto.html','comparison.html',
+const routes=['index.html','replay.html','problem.html','techniques.html','5-whys.html','fishbone.html','pareto.html','comparison.html',
 'articles/5-whys.html','articles/fishbone.html','articles/pareto.html','articles/comparison.html',
 'privacy.html','features.html',
 'explore.html','foundations.html','choose-method.html','professional-cases.html','practice.html','glossary.html',
@@ -101,6 +101,16 @@ async function checkArt(page,selector,signals){
       assert.equal(await page.locator('.pm-breadcrumbs [aria-current="location"]').count(),1,route+' current breadcrumb location');
     }
 
+    if(route==='problem.html'){
+      await page.locator('#review summary').click();
+      assert(await page.locator('#review p').first().isVisible(),'closure feedback opens');
+      await page.locator('#review summary').click();
+      assert(await page.locator('#review p').first().isHidden(),'closure feedback collapses');
+      await page.emulateMedia({media:'print'});
+      assert(await page.locator('#worksheet li').last().isVisible(),'printable worksheet');
+      assert(await page.locator('#scope').isHidden(),'worked answers excluded from print');
+      await page.emulateMedia({media:'screen'});
+    }
     if(route==='replay.html'){
       assert.equal(await page.locator('input,textarea,form,select,[contenteditable],script[src]').count(),0);
       assert.equal(await page.locator('#track button').count(),5);

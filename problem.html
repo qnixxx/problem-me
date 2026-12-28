@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'"><meta name="theme-color" content="#010704"><meta name="color-scheme" content="dark"><meta name="description" content="Follow four payment incidents through containment, causal testing and a closure review. Compare your decisions with a worked example and print a blank problem record."><link rel="canonical" href="https://problem.me/problem.html"><meta property="og:type" content="article"><meta property="og:title" content="After recovery · A worked problem record | problem.me"><meta property="og:description" content="Follow four payment incidents through containment, causal testing and a closure review. Compare your decisions with a worked example and print a blank problem record."><meta property="og:url" content="https://problem.me/problem.html"><link rel="stylesheet" href="academy.css?v=2035.5"><title>After recovery · A worked problem record | problem.me</title><link rel="stylesheet" href="site-structure.css?v=2035.5">
+<link rel="stylesheet" href="studio.css?v=2035.5">
+<link rel="stylesheet" href="design.css?v=2035.8">
+<link rel="icon" href="favicon.ico?v=2035.7" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="favicon.svg?v=2035.7" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="study.css?v=1">
+<meta property="og:image" content="https://problem.me/problem-me-orbit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="problem.me — Problem management and root cause analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://problem.me/problem-me-orbit.jpg">
+<meta name="twitter:image:alt" content="problem.me — Problem management and root cause analysis">
+<link rel="stylesheet" href="problem.css"></head><body class="pm-academy"><a class="ac-skip" href="#main-content">Skip to content</a><header class="pm-global-header"><div class="pm-global-inner"><a class="pm-global-brand" href="index.html" aria-label="problem.me — Home">problem<em>.me</em></a><nav class="pm-global-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="techniques.html">Methods</a><a href="practice.html" aria-current="page">Practice</a></nav></div></header><nav class="pm-breadcrumbs" aria-label="Breadcrumb"><div class="pm-crumbs-inner"><a href="index.html">Home</a><span class="pm-crumb-sep" aria-hidden="true">/</span><a href="practice.html">Practice</a><span class="pm-crumb-sep" aria-hidden="true">/</span><span aria-current="location">Problem record</span></div></nav><main id="main-content" class="record">
+<div class="ac-shell">
+<section class="opening"><div>
+<p class="ac-kicker">P01 / Fictional problem record</p>
+<h1>Back online.<span>Still at risk.</span></h1>
+<p>It’s 14:15 UTC. Payments are flowing again. Tomorrow at 14:00 the same report will run. You own the decision about what happens next.</p>
+<div class="ac-actions"><a class="ac-link primary" href="#scope">Take the case →</a><a class="ac-link" href="#worksheet">Get the worksheet ↓</a></div></div>
+<figure class="trace">
+<div class="rail"><span>Checkout / Failed attempts</span><b>● Open</b></div>
+<svg viewBox="0 0 360 180" role="img" aria-label="Four weekday failures peak at 8% above a normal rate of 0.2%. The next run is unknown.">
+<defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#699696" opacity=".55"/></pattern>
+<linearGradient id="wash" x2="0" y2="1"><stop stop-color="#6fffd4" stop-opacity=".42"/><stop offset="1" stop-color="#6fffd4" stop-opacity="0"/></linearGradient>
+<path id="spike" d="M0 139H14L21 130L26 139L31 34L38 102L43 91L48 132L55 139H64"/></defs>
+<rect width="360" height="180" fill="url(#grid)"/>
+<path d="M0 34H355M0 139H355" stroke="#719394" stroke-dasharray="3 5"/>
+<g fill="url(#wash)" stroke="#80ffdd" stroke-width="2" stroke-linejoin="round"><use href="#spike"/><use href="#spike" x="64"/><use href="#spike" x="128"/><use href="#spike" x="192"/></g>
+<g fill="#eafffb" font-size="12" font-family="monospace" text-anchor="middle"><text x="31" y="21">8%</text><text x="31" y="163">D1</text><text x="95" y="163">D2</text><text x="159" y="163">D3</text><text x="223" y="163">D4</text><text x="305" y="163">NEXT</text><text x="305" y="130">0.2%</text><text x="305" y="79" fill="#ffcb91" font-size="26">?</text></g>
+<path class="scan" d="M2 5V145" stroke="#baffef" opacity=".45"/></svg>
+<figcaption>Four weekdays · 14:00–14:08 UTC · Schematic</figcaption></figure></section>
+</div>
+<nav class="reading-map" aria-label="On this page"><div><span class="micro">Case timeline</span><strong>From detection to closure</strong></div><div class="stops"><a href="#scope"><span>01</span>Prioritise</a><a href="#contain"><span>02</span>Contain</a><a href="#test"><span>03</span>Test</a><a href="#change"><span>04</span>Change</a><a href="#verify"><span>05</span>Verify</a></div></nav>
+<div class="ac-shell">
+<section class="entry" id="scope"><div><p class="ac-kicker">01 / Prioritise</p><h2>Which incidents belong together?</h2></div><div>
+<p>On four weekdays, failed payment authorisations peaked at 8% against a usual 0.2%. That’s 78 extra failures per 1,000 attempts at the peak. Retries mean the customer count could be lower.</p>
+<p>Link the four incidents by time, affected service and database waits. Keep a Sunday decline spike separate for now. It had no waits and coincided with a provider alert.</p>
+<details><summary>Twelve late dashboard refreshes are also waiting. Which problem goes first?</summary>
+<p>Take payments first. Customers face another interruption tomorrow and have no reliable way to finish checkout. The dashboard users have a manual refresh and no missed deadlines. Assign its owner a review this week. A payroll deadline would change that ranking.</p></details>
+<p class="note">Accountable owner · Maya, payments lead<br>Next review · 09:00 UTC tomorrow with reporting and database operations</p>
+</div></section>
+<section class="entry" id="contain"><div><p class="ac-kicker">02 / Contain</p><h2>What can the next shift do?</h2></div><div>
+<p>During the fourth incident, 29 database sessions waited behind the report. Pausing it released the lock and the queue drained. The team records a known error while a longer-term change is under review.</p>
+<article class="brief"><div class="rail">KE–01 / Shift handover</div>
+<h3>Checkout stalls during export</h3>
+<p><strong>Match.</strong> Check that payment requests are waiting on a lock held by the export. If the lock owner differs, escalate to the incident lead.</p>
+<p><strong>Workaround.</strong> With the incident lead’s approval, the reporting operator pauses the export. Check the queue and payment failures for two minutes. If either stays elevated, escalate immediately.</p>
+<p><strong>Cost.</strong> Finance gets a delayed statement. Send the last reconciled snapshot with its timestamp and agree a delivery time for the missing data.</p>
+<p><strong>Expiry.</strong> Maya reviews this exception before the next run. Retire the pause instruction after verification.</p></article>
+</div></section>
+<section class="entry" id="test"><div><p class="ac-kicker">03 / Test</p><h2>How could we be wrong?</h2><a href="replay.html">Replay the incident →</a></div><div>
+<p>A provider slowdown could also cause timeouts. That would predict longer provider response times even for payments that bypass the locked table. Those requests stayed fast.</p>
+<p>In a test environment, operators replay the same payment load and dataset against a fixed provider response. Only the export path changes.</p>
+<div class="pair"><div><small>Primary database</small><strong>Queue grows</strong>Export holds the checkout lock. Requests time out before reaching the provider.</div><div><small>Read replica</small><strong>Queue stays flat</strong>Export reads a separate copy. Payments continue and the export finishes.</div></div>
+<details><summary>Why did this reach production?</summary><p>The job inherited the primary connection by default. Its release check measured export completion in isolation. Add a concurrent checkout test and reject reporting configurations that point at the primary. Check other scheduled jobs for the same default.</p></details>
+</div></section>
+<section class="entry" id="change"><div><p class="ac-kicker">04 / Change</p><h2>What risk does the fix introduce?</h2></div><div>
+<p>A replica can lag. Checkout could look healthy while finance receives yesterday’s numbers. Agree on both outcomes before rollout.</p>
+<p><strong>By 12:00 tomorrow</strong> Ravi, database engineer, routes the job to the replica and disables automatic fallback to the primary. Jo, reporting lead, checks the data timestamp and reconciles totals against the ledger before release.</p>
+<p><strong>Stop condition.</strong> If lag exceeds 60 seconds or totals differ, Jo withholds the file. Ravi disables the new schedule and returns to the agreed snapshot workaround. Maya keeps the problem open.</p>
+<p class="note">Acceptance rule for this case · Five completed weekday exports at comparable traffic. Each must reconcile, stay within the lag limit, block zero checkout sessions and keep peak failures at or below 0.3%.</p>
+</div></section>
+<section class="entry" id="verify"><div><p class="ac-kicker">05 / Verify</p><h2>Five quiet days. Close it?</h2></div><div>
+<p>Traffic matched the incident windows. No checkout sessions were blocked. Every delivered file reconciled. Look at what ran before you decide.</p>
+<div class="brief"><div class="rail">Post-change / 14:00 UTC</div>
+<table><thead><tr><th>Day</th><th>Export</th><th>Lag</th><th>Peak failures</th></tr></thead>
+<tbody><tr><th>01</th><td>Sent</td><td>18 s</td><td>0.2%</td></tr>
+<tr><th>02</th><td>Sent</td><td>24 s</td><td>0.3%</td></tr>
+<tr class="miss"><th>03</th><td>Skipped</td><td>—</td><td>0.2%</td></tr>
+<tr><th>04</th><td>Sent</td><td>19 s</td><td>0.2%</td></tr>
+<tr><th>05</th><td>Sent</td><td>22 s</td><td>0.2%</td></tr></tbody></table></div>
+<details name="decision"><summary>Close now and retire the workaround</summary><p>Day three looks reassuring because the trigger was absent. Only four exports tested the new path. Closing now also leaves a delivery failure unexplained.</p></details>
+<details id="review" name="decision"><summary>Keep open and investigate day three</summary><p>Four runs qualify. A calendar exception skipped the third run. Jo reconciles the missing file separately, corrects the schedule and adds a missed-run alert. A catch-up outside peak hours cannot count towards the five.</p>
+<p><strong>Day six.</strong> The scheduled export finishes at comparable load. Lag is 21 seconds, totals agree, zero sessions block and failures peak at 0.2%. Maya signs off the fifth qualifying run and archives KE–01.</p></details>
+<details><summary>What survives closure?</summary><p>For the next month Ravi reviews replica lag and missed starts each week. Maya monitors payment timeouts. Reopen P01 if the export blocks checkout again, even before failures rise. Investigate unrelated spikes separately.</p><p>Before Friday, Jo checks all scheduled reports for primary connections. Track affected jobs, owners and remediation dates in a separate prevention review.</p></details>
+</div></section>
+<section id="worksheet"><p class="ac-kicker">Problem.me / Field worksheet</p><h2>Problem review record</h2>
+<p class="instructions">Use your browser’s Print command to print this blank worksheet or save it as a PDF. Keep one copy per problem.</p>
+<ol>
+<li>Service, owner, review date and current status</li>
+<li>Related incidents, exclusions and evidence linking them</li>
+<li>Customer impact, normal baseline and next exposure</li>
+<li>Known symptoms, workaround, side effects and expiry</li>
+<li>Possible mechanism, competing explanation and disconfirming test</li>
+<li>Corrective change, owner, due date and rollback trigger</li>
+<li>Success thresholds, comparable runs and evidence collected</li>
+<li>Decision, residual risk, monitoring owner and reopening criteria</li>
+<li>Other services at risk and date for a prevention review</li>
+</ol></section>
+<div class="ac-next"><div><strong>Try a different setting</strong><p>What would count as a comparable run in a warehouse?</p></div><a class="ac-link primary" href="lab-warehouse.html">Investigate warehouse errors →</a></div>
+</div></main>
+<footer class="pm-global-footer"><div class="pm-footer-inner"><div><a href="index.html" class="pm-footer-title" style="text-decoration:none"><span class="pm-footer-word">problem</span><span class="pm-footer-dot">.me</span></a><p>Same problems. Clearer thinking.</p></div><nav aria-label="Site information"><a href="features.html">About</a><a href="explore.html#sources">Sources</a><a href="privacy.html">Privacy</a></nav></div></footer></body></html>

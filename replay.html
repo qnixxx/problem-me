@@ -62,7 +62,7 @@ button.primary:hover{background:white;color:#071621}
 .track [aria-current] i,.track .past i{border-color:var(--mint);background:var(--mint)}
 .track [aria-current] i{box-shadow:0 0 0 6px #84ffdc21,0 0 20px #84ffdc}
 .track [aria-current]{color:var(--mint)}.track time{font-size:15px;letter-spacing:0}.track span{white-space:nowrap}
-.replay-notes{padding:21px 0 28px;color:var(--fog);font-size:12px;gap:14px;letter-spacing:.05em}
+.replay-notes{flex-wrap:wrap;gap:14px;padding:21px 0 28px;color:var(--fog);font-size:12px;gap:14px;letter-spacing:.05em}
 #report{max-width:850px;margin:42px auto;padding-bottom:24px}
 #report section{padding:22px 0;border-top:1px solid var(--line)}#report h2{font-size:21px;margin:5px 0 8px;letter-spacing:-.04em}#report time{color:var(--mint)}#report>p{margin:20px 0 30px}
 #report .row{flex-wrap:wrap;gap:16px}
@@ -103,7 +103,7 @@ body.pm-replay .ac-skip:focus{z-index:100}
 <article class="copy" aria-live="polite"><div class="tag">Incident replay · Fictional case</div><h1 id="headline">The 14:00 failure</h1><p id="lead"></p><h2 class="prompt" id="question"></h2><div id="options"></div><div id="feedback"></div></article></div>
 <section class="timeline" aria-label="Incident timeline"><div class="row"><h2>Payment authorisations</h2><small>Select a moment to inspect the evidence</small><div class="stageNo" id="stageNo"></div></div><div class="track" id="track"></div></section>
 </div><article id="report" hidden></article>
-<div class="replay-notes"><span>Simulation · No actual payment data</span><span>Baseline &nbsp; 0.2% &nbsp; / &nbsp; All times UTC</span><a href="professional-cases.html#payments">Read the payment case</a></div></main>
+<div class="replay-notes"><a href="problem.html">After recovery · Manage the problem →</a><span>Simulation · No actual payment data</span><span>Baseline &nbsp; 0.2% &nbsp; / &nbsp; All times UTC</span><a href="professional-cases.html#payments">Read the payment case</a></div></main>
 <footer class="pm-global-footer"><div class="pm-footer-inner"><div><a href="index.html" class="pm-footer-title" style="text-decoration:none"><span class="pm-footer-word">problem</span><span class="pm-footer-dot">.me</span></a><p>Same problems. Clearer thinking.</p></div><nav aria-label="Site information"><a href="features.html">About</a><a href="explore.html#sources">Sources</a><a href="privacy.html">Privacy</a></nav></div></footer><script>
 const $=id=>document.getElementById(id)
 const events=[
